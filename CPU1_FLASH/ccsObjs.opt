@@ -61,7 +61,7 @@
 "./06_UtilityLibrary/Library/device/driverlib/xbar.obj"
 "./06_UtilityLibrary/LookUpTable/Source/LookUpTable.obj"
 "./06_UtilityLibrary/MovingWindow/Source/MovingWindow.obj"
-"C:/ti/C2000Ware_26_01_00_00/driverlib/f28p55x/driverlib/ccs/Debug/driverlib.lib"
+"C:/ti/C2000Ware_26_00_00_00/driverlib/f28p55x/driverlib/ccs/Debug/driverlib.lib"
 "../02_ServiceLayer/SysSrv/Os/Linker/28p55x_generic_flash_lnk.cmd"
 "../06_UtilityLibrary/Library/device/driverlib/ccs/Debug/driverlib.lib"
 "../06_UtilityLibrary/Library/device/driverlib/ccs/Release/driverlib.lib"
