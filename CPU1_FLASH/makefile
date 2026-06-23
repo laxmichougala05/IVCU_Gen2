@@ -4,7 +4,7 @@
 
 SHELL = cmd.exe
 
-CG_TOOL_ROOT := C:/ti/ccs2040/ccs/tools/compiler/ti-cgt-c2000_22.6.3.LTS
+CG_TOOL_ROOT := C:/ti/ccs2050/ccs/tools/compiler/ti-cgt-c2000_25.11.0.LTS
 
 GEN_OPTS__FLAG := --cmd_file="syscfg/board.opt" --cmd_file="syscfg/c2000ware_libraries.opt" 
 GEN_CMDS__FLAG := 
@@ -73,7 +73,7 @@ ORDERED_OBJS += \
 "./06_UtilityLibrary/Library/device/driverlib/xbar.obj" \
 "./06_UtilityLibrary/LookUpTable/Source/LookUpTable.obj" \
 "./06_UtilityLibrary/MovingWindow/Source/MovingWindow.obj" \
-"C:/ti/C2000Ware_26_01_00_00/driverlib/f28p55x/driverlib/ccs/Debug/driverlib.lib" \
+"C:/ti/C2000Ware_26_00_00_00/driverlib/f28p55x/driverlib/ccs/Debug/driverlib.lib" \
 "../02_ServiceLayer/SysSrv/Os/Linker/28p55x_generic_flash_lnk.cmd" \
 "../06_UtilityLibrary/Library/device/driverlib/ccs/Debug/driverlib.lib" \
 "../06_UtilityLibrary/Library/device/driverlib/ccs/Release/driverlib.lib" \
@@ -248,10 +248,8 @@ all: $(OBJS) $(CMD_SRCS) $(LIB_SRCS) $(GEN_CMDS)
 
 # Tool invocations
 IVCU_1.out: $(OBJS) $(CMD_SRCS) $(LIB_SRCS) $(GEN_CMDS)
-	@echo 'Building target: "$@"'
-	@echo 'Invoking: C2000 Linker'
-	"C:/ti/ccs2040/ccs/tools/compiler/ti-cgt-c2000_22.6.3.LTS/bin/cl2000" -v28 -ml -mt --cla_support=cla2 --float_support=fpu32 --tmu_support=tmu1 --vcu_support=vcrc -Ooff --define=DEBUG --define=_FLASH --diag_suppress=10063 --diag_warning=225 --diag_wrap=off --display_error_number --gen_func_subsections=on --abi=eabi -z -m"IVCU_1.map" --heap_size=0x100 --stack_size=0x200 --warn_sections -i"C:/ti/ccs2040/ccs/tools/compiler/ti-cgt-c2000_22.6.3.LTS/lib" -i"C:/ti/C2000Ware_26_01_00_00" -i"D:/sandbox/IVCU_1/CPU1_FLASH/syscfg" -i"C:/ti/ccs2040/ccs/tools/compiler/ti-cgt-c2000_22.6.3.LTS/include" --reread_libs --define=_FLASH --diag_wrap=off --display_error_number --xml_link_info="IVCU_1_linkInfo.xml" --entry_point=code_start --rom_model -o "IVCU_1.out" $(ORDERED_OBJS)
-	@echo 'Finished building target: "$@"'
+	@echo 'C2000 Linker: "$@"'
+	"C:/ti/ccs2050/ccs/tools/compiler/ti-cgt-c2000_25.11.0.LTS/bin/cl2000" -v28 -ml -mt --cla_support=cla2 --float_support=fpu32 --tmu_support=tmu1 --vcu_support=vcrc -Ooff --define=DEBUG --define=_FLASH --diag_suppress=10063 --diag_warning=225 --diag_wrap=off --display_error_number --gen_func_subsections=on --abi=eabi -z -m"IVCU_1.map" --heap_size=0x100 --stack_size=0x200 --warn_sections -i"C:/ti/ccs2050/ccs/tools/compiler/ti-cgt-c2000_25.11.0.LTS/lib" -i"C:/ti/C2000Ware_26_00_00_00" -i"C:/sandbox/IVCU_Gen2/CPU1_FLASH/syscfg" -i"C:/ti/ccs2050/ccs/tools/compiler/ti-cgt-c2000_25.11.0.LTS/include" --reread_libs --define=_FLASH --diag_wrap=off --display_error_number --xml_link_info="IVCU_1_linkInfo.xml" --entry_point=code_start --rom_model -o "IVCU_1.out" $(ORDERED_OBJS)
 	@echo ' '
 	@$(MAKE) --no-print-directory post-build
 
@@ -268,14 +266,13 @@ clean:
 	-$(RM) "06_UtilityLibrary\MovingWindow\Source\MovingWindow.d" 
 	-$(RM) "06_UtilityLibrary\Library\device\f28p55x_codestartbranch.d" 
 	-$(RMDIR) $(GEN_MISC_DIRS__QUOTED)
-	-@echo 'Finished clean'
 	-@echo ' '
 
 post-build:
 	-echo "========= Build of the CLB simulation has moved to the CLB Tool. Click the '?' icon by the _Generate CLB Simulation File_ enable for more details (located in the Global Parameters of the Tile Design SysConfig module) ============="
-	-if 0 == 1  C:/ti/ccs2040/ccs/tools/node/node.exe "C:/ti/C2000Ware_26_01_00_00/utilities/clb_tool/clb_syscfg/dot_file_libraries/clbDotUtility.js"  "C:/ti/C2000Ware_26_01_00_00/utilities/clb_tool/clb_syscfg/" "D:/sandbox/IVCU_1/CPU1_FLASH/syscfg" "D:/sandbox/IVCU_1/CPU1_FLASH/syscfg/clb.dot"
-	-if 0 == 1  mkdir "D:/sandbox/IVCU_1/CPU1_FLASH/diagrams"
-	-if 0 == 1  C:/ti/ccs2040/ccs/tools/node/node.exe "C:/ti/C2000Ware_26_01_00_00/driverlib/.meta/generate_diagrams.js" "C:/ti/C2000Ware_26_01_00_00" "D:/sandbox/IVCU_1/CPU1_FLASH/diagrams" "D:/sandbox/IVCU_1/CPU1_FLASH/syscfg"
+	-if 0 == 1  C:/ti/ccs2050/ccs/tools/node/node.exe "C:/ti/C2000Ware_26_00_00_00/utilities/clb_tool/clb_syscfg/dot_file_libraries/clbDotUtility.js"  "C:/ti/C2000Ware_26_00_00_00/utilities/clb_tool/clb_syscfg/" "C:/sandbox/IVCU_Gen2/CPU1_FLASH/syscfg" "C:/sandbox/IVCU_Gen2/CPU1_FLASH/syscfg/clb.dot"
+	-if 0 == 1  mkdir "C:/sandbox/IVCU_Gen2/CPU1_FLASH/diagrams"
+	-if 0 == 1  C:/ti/ccs2050/ccs/tools/node/node.exe "C:/ti/C2000Ware_26_00_00_00/driverlib/.meta/generate_diagrams.js" "C:/ti/C2000Ware_26_00_00_00" "C:/sandbox/IVCU_Gen2/CPU1_FLASH/diagrams" "C:/sandbox/IVCU_Gen2/CPU1_FLASH/syscfg"
 	-@echo ' '
 
 .PHONY: all clean dependents
