@@ -1,6 +1,6 @@
 /*-----------------------------------------------------------------------------------------------------------------------------------------------------------
 
-Copyright (c) 2018 Atharva Embedded Ingenious Systems Pvt. Ltd. - All Rights Reserved.
+Copyright (c)  2026 iSyriuS Engineering GmbH, Germany - All Rights Reserved.
 
 Module Name: Moving window external file
 
@@ -10,7 +10,7 @@ Description: This is the MovingWindow public header.
 
 Version    : 1.0
 
-Date       : 23/10/2025
+Date       : 23/04/2026
 
 -----------------------------------------------------------------------------------------------------------------------------------------------------------*/
 

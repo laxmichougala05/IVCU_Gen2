@@ -48,6 +48,8 @@ void Board_init()
 	EALLOW;
 
 	PinMux_init();
+	CPUTIMER_init();
+	INTERRUPT_init();
 
 	EDIS;
 }
@@ -66,3 +68,24 @@ void PinMux_init()
 
 }
 
+//*****************************************************************************
+//
+// CPUTIMER Configurations
+//
+//*****************************************************************************
+void CPUTIMER_init(){
+}
+
+
+//*****************************************************************************
+//
+// INTERRUPT Configurations
+//
+//*****************************************************************************
+void INTERRUPT_init(){
+	
+	// Interrupt Settings for INT_timer2
+	// ISR need to be defined for the registered interrupts
+	Interrupt_register(INT_timer2, &portTICK_ISR);
+	Interrupt_enable(INT_timer2);
+}

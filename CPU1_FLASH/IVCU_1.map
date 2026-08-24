@@ -1,7 +1,7 @@
 ******************************************************************************
              TMS320C2000 Linker PC v22.6.3                     
 ******************************************************************************
->> Linked Tue Jun 23 15:43:14 2026
+>> Linked Mon Aug 24 12:22:28 2026
 
 OUTPUT FILE NAME:   <IVCU_1.out>
 ENTRY POINT SYMBOL: "code_start"  address: 00080000
@@ -12,28 +12,28 @@ MEMORY CONFIGURATION
          name            origin    length      used     unused   attr    fill
 ----------------------  --------  ---------  --------  --------  ----  --------
   BOOT_RSVD             00000002   00000126  00000000  00000126  RWIX
-  RAMM0                 00000128   000002d8  00000000  000002d8  RWIX
+  RAMM0                 00000128   000002d8  00000200  000000d8  RWIX
   RAMM1                 00000400   00000400  00000200  00000200  RWIX
   CLATOCPURAM           00001480   00000080  00000000  00000080  RWIX
   CPUTOCLARAM           00001500   00000080  00000000  00000080  RWIX
   CLATODMARAM           00001680   00000080  00000000  00000080  RWIX
   DMATOCLARAM           00001700   00000080  00000000  00000080  RWIX
-  RAMLS0                00008000   00000800  0000014b  000006b5  RWIX
+  RAMLS0                00008000   00000800  000000ce  00000732  RWIX
   RAMLS1                00008800   00000800  00000000  00000800  RWIX
   RAMLS2                00009000   00000800  00000000  00000800  RWIX
   RAMLS3                00009800   00000800  00000000  00000800  RWIX
   RAMLS4                0000a000   00000800  00000000  00000800  RWIX
-  RAMLS5                0000a800   00000800  000002fc  00000504  RWIX
+  RAMLS5                0000a800   00000800  00000776  0000008a  RWIX
   RAMLS6                0000b000   00000800  00000000  00000800  RWIX
   RAMLS7                0000b800   00000800  00000000  00000800  RWIX
-  RAMGS0                0000c000   00002000  00000000  00002000  RWIX
+  RAMGS0                0000c000   00002000  00002000  00000000  RWIX
   RAMGS1                0000e000   00002000  00000000  00002000  RWIX
   RAMGS2                00010000   00002000  00000000  00002000  RWIX
   RAMGS3                00012000   00002000  00000000  00002000  RWIX
   RAMLS8                00014000   00002000  00000000  00002000  RWIX
   RAMLS9                00016000   00002000  00000000  00002000  RWIX
   BEGIN                 00080000   00000002  00000002  00000000  RWIX
-  FLASH_BANK0           00080002   0001fffe  000042b7  0001bd47  RWIX
+  FLASH_BANK0           00080002   0001fffe  00005875  0001a789  RWIX
   FLASH_BANK1           000a0000   00020000  00000000  00020000  RWIX
   FLASH_BANK2           000c0000   00020000  00000000  00020000  RWIX
   FLASH_BANK3           000e0000   00020000  00000000  00020000  RWIX
@@ -50,470 +50,592 @@ codestart
 *          0    00080000    00000002     
                   00080000    00000002     f28p55x_codestartbranch.obj (codestart)
 
-.cinit     0    00084238    00000090     
-                  00084238    0000007e     (.cinit..data.load) [load image, compression = lzss]
-                  000842b6    00000006     (__TI_handler_table)
-                  000842bc    00000004     (.cinit..bss.load) [load image, compression = zero_init]
-                  000842c0    00000008     (__TI_cinit_table)
+.cinit     0    00085800    00000086     
+                  00085800    00000064     (.cinit..data.load) [load image, compression = lzss]
+                  00085864    00000006     (__TI_handler_table)
+                  0008586a    00000004     (.cinit..bss.load) [load image, compression = zero_init]
+                  0008586e    00000004     (.cinit..freertosHeap.load) [load image, compression = zero_init]
+                  00085872    00000004     (.cinit..freertosStaticStack.load) [load image, compression = zero_init]
+                  00085876    00000010     (__TI_cinit_table)
 
 .reset     0    003fffc0    00000000     DSECT
 
 .stack     0    00000400    00000200     UNINITIALIZED
                   00000400    00000200     --HOLE--
 
-.bss       0    0000a800    00000224     UNINITIALIZED
-                  0000a800    000000a8     Can.obj (.bss:rxMsg)
-                  0000a8a8    000000a4     Can.obj (.bss:txMsg)
-                  0000a94c    00000010     Nvm.obj (.bss:flashBuffer)
-                  0000a95c    0000000f     Dem.obj (.bss:Dem_EventMemory)
-                  0000a96b    0000000b     IoHwAna.obj (.bss:IoHwAna_Value_U16)
-                  0000a976    00000008     Adc.obj (.bss:AdcAResult_U16)
-                  0000a97e    00000002     Adc.obj (.bss:AdcBResult_U16)
-                  0000a980    00000094     Can.obj (.bss)
-                  0000aa14    00000006     Nvm.obj (.bss)
-                  0000aa1a    00000004     Sci.obj (.bss)
-                  0000aa1e    00000002     Dem.obj (.bss)
-                  0000aa20    00000002     SchM.obj (.bss)
-                  0000aa22    00000001     CpuTimer.obj (.bss)
-                  0000aa23    00000001     Adc.obj (.bss:AdcCResult_U16)
+.bss       0    0000a800    00000694     UNINITIALIZED
+                  0000a800    00000180     Dem.obj (.bss:DemEventMemory)
+                  0000a980    000000f6     Can.obj (.bss:Can_TxMsg_U)
+                  0000aa76    000000a8     Can.obj (.bss:Can_RxMsgA_U)
+                  0000ab1e    000000a8     Can.obj (.bss:Can_RxMsgB_U)
+                  0000abc6    000000a0     tasks.obj (.bss:pxReadyTasksLists)
+                  0000ac66    0000000c     IoHwAna.obj (.bss:IoHwAna_Value_U16)
+                  0000ac72    00000009     HighSideDriver.obj (.bss)
+                  0000ac7b    00000001     CpuTimer.obj (.bss)
+                  0000ac7c    00000004     Sci.obj (.bss)
+                  0000ac80    0000009e     Can.obj (.bss)
+                  0000ad1e    00000008     Adc.obj (.bss:AdcAResult_U16)
+                  0000ad26    00000008     Fim.obj (.bss:FiM_InhibitionCounter)
+                  0000ad2e    00000004     OS.obj (.bss)
+                  0000ad32    00000004     heap_4.obj (.bss)
+                  0000ad36    00000003     Adc.obj (.bss:AdcBResult_U16)
+                  0000ad39    00000002     Dem.obj (.bss)
+                  0000ad3b    00000002     HighSideDriver.obj (.bss:HighSideDriver_Tx_Rx_Frame)
+                  0000ad3d    00000001     Adc.obj (.bss:AdcCResult_U16)
+                  0000ad3e    00000002     tasks.obj (.bss:xIdleTaskHandles)
+                  0000ad40    00000078     c2000_freertos.obj (.bss)
+                  0000adb8    00000008     --HOLE--
+                  0000adc0    0000003c     timers.obj (.bss)
+                  0000adfc    0000003c     timers.obj (.bss:ucStaticTimerQueueStorage$4)
+                  0000ae38    00000008     --HOLE--
+                  0000ae40    0000002c     tasks.obj (.bss)
+                  0000ae6c    00000028     queue.obj (.bss:xQueueRegistry)
 
 .init_array 
 *          0    00080008    00000000     UNINITIALIZED
 
-.data      0    0000aa24    000000d8     UNINITIALIZED
-                  0000aa24    00000016     IoHwAna.obj (.data:ChaIndexSensorsConfig)
-                  0000aa3a    00000006     SchM.obj (.data)
-                  0000aa40    0000002c     IoHwDio.obj (.data)
-                  0000aa6c    0000002c     IoHwDio.obj (.data:IoHwDio_ChaMappingConfig)
-                  0000aa98    00000020     mcan.obj (.data:dataSize)
-                  0000aab8    00000010     mcan.obj (.data:objSize)
-                  0000aac8    0000000a     Can.obj (.data)
-                  0000aad2    00000008     Adc.obj (.data)
-                  0000aada    00000008     Pwm.obj (.data)
-                  0000aae2    00000006     rts2800_fpu32_eabi.lib : exit.c.obj (.data)
-                  0000aae8    00000005     Spi.obj (.data)
-                  0000aaed    00000005     Sci.obj (.data:rxData)
-                  0000aaf2    00000004     CpuTimer.obj (.data)
-                  0000aaf6    00000002     Sci.obj (.data)
-                  0000aaf8    00000002     rts2800_fpu32_eabi.lib : _lock.c.obj (.data:_lock)
-                  0000aafa    00000002                            : _lock.c.obj (.data:_unlock)
+.data      0    0000ae94    000000e2     UNINITIALIZED
+                  0000ae94    0000002b     IoHwDio.obj (.data:IoHwDio_ChaMappingConfig)
+                  0000aebf    00000001     Fim.obj (.data)
+                  0000aec0    00000037     IoHwDio.obj (.data)
+                  0000aef7    00000001     HighSideDriver.obj (.data)
+                  0000aef8    00000020     mcan.obj (.data:dataSize)
+                  0000af18    00000010     mcan.obj (.data:objSize)
+                  0000af28    0000000e     tasks.obj (.data)
+                  0000af36    0000000a     heap_4.obj (.data)
+                  0000af40    00000008     Adc.obj (.data)
+                  0000af48    00000008     Pwm.obj (.data)
+                  0000af50    00000006     rts2800_fpu32_eabi.lib : exit.c.obj (.data)
+                  0000af56    00000006     timers.obj (.data)
+                  0000af5c    00000005     Sci.obj (.data:rxData)
+                  0000af61    00000001     tasks.obj (.data:xYieldPendings)
+                  0000af62    00000004     CpuTimer.obj (.data)
+                  0000af66    00000004     port.obj (.data)
+                  0000af6a    00000004     Dem.obj (.data)
+                  0000af6e    00000002     Sci.obj (.data)
+                  0000af70    00000002     Spi.obj (.data:Spi_receiveData)
+                  0000af72    00000002     rts2800_fpu32_eabi.lib : _lock.c.obj (.data:_lock)
+                  0000af74    00000002                            : _lock.c.obj (.data:_unlock)
 
-.const     0    00080008    00000828     
-                  00080008    00000160     Port.obj (.const:Port_PinConfig_S)
-                  00080168    0000007f     Pwm.obj (.const:.string)
-                  000801e7    00000001     --HOLE-- [fill = 0]
-                  000801e8    0000006f     device.obj (.const:.string)
-                  00080257    00000001     --HOLE-- [fill = 0]
-                  00080258    0000006c     flash.obj (.const:.string)
-                  000802c4    0000006b     gpio.obj (.const:.string)
-                  0008032f    00000001     --HOLE-- [fill = 0]
-                  00080330    0000006b     sysctl.obj (.const:.string)
-                  0008039b    00000069     Adc.obj (.const:ADC_Config_S)
-                  00080404    00000068     adc.obj (.const:.string)
-                  0008046c    00000068     sci.obj (.const:.string)
-                  000804d4    00000068     spi.obj (.const:.string)
-                  0008053c    00000004     --HOLE-- [fill = 0]
-                  00080540    0000005a     Can.obj (.const)
-                  0008059a    00000043     CpuTimer.obj (.const:.string)
-                  000805dd    00000001     --HOLE-- [fill = 0]
-                  000805de    00000043     RunTime.obj (.const:.string)
+.const     0    000800d8    00000a95     
+                  000800d8    000001b0     Port.obj (.const:Port_PinConfig_S)
+                  00080288    000000c4     Can.obj (.const:Can_Config_U)
+                  0008034c    0000008b     Pwm.obj (.const:.string)
+                  000803d7    00000001     Fim_Cfg.obj (.const)
+                  000803d8    0000008a     Spi.obj (.const:.string)
+                  00080462    00000075     device.obj (.const:.string)
+                  000804d7    00000072     Adc.obj (.const:ADC_Config_S)
+                  00080549    00000001     tasks.obj (.const)
+                  0008054a    0000006c     flash.obj (.const:.string)
+                  000805b6    0000006b     gpio.obj (.const:.string)
                   00080621    00000001     --HOLE-- [fill = 0]
-                  00080622    0000003f     Dio.obj (.const:.string)
-                  00080661    00000001     --HOLE-- [fill = 0]
-                  00080662    0000003f     Port.obj (.const:.string)
-                  000806a1    00000001     --HOLE-- [fill = 0]
-                  000806a2    0000003e     Sci.obj (.const:.string)
-                  000806e0    0000003e     Spi.obj (.const:.string)
-                  0008071e    0000003e     Adc.obj (.const:.string)
-                  0008075c    00000039     cputimer.obj (.const:.string)
-                  00080795    00000001     --HOLE-- [fill = 0]
-                  00080796    00000035     mcan.obj (.const:.string)
-                  000807cb    00000001     --HOLE-- [fill = 0]
-                  000807cc    00000034     pga.obj (.const:.string)
-                  00080800    00000014     CAN_Decode_tx.obj (.const)
-                  00080814    00000010     Can.obj (.const:Can_FiltEle)
-                  00080824    0000000c     Dem_cfg.obj (.const:Dem_EventConfig)
+                  00080622    0000006b     sysctl.obj (.const:.string)
+                  0008068d    00000001     --HOLE-- [fill = 0]
+                  0008068e    00000068     adc.obj (.const:.string)
+                  000806f6    00000068     sci.obj (.const:.string)
+                  0008075e    00000068     spi.obj (.const:.string)
+                  000807c6    00000049     CpuTimer.obj (.const:.string)
+                  0008080f    00000001     --HOLE-- [fill = 0]
+                  00080810    00000049     port.obj (.const:.string)
+                  00080859    00000001     --HOLE-- [fill = 0]
+                  0008085a    00000049     RunTime.obj (.const:.string)
+                  000808a3    00000001     --HOLE-- [fill = 0]
+                  000808a4    00000045     Port.obj (.const:.string)
+                  000808e9    00000001     --HOLE-- [fill = 0]
+                  000808ea    00000045     Dio.obj (.const:.string)
+                  0008092f    00000001     --HOLE-- [fill = 0]
+                  00080930    00000044     Sci.obj (.const:.string)
+                  00080974    00000044     Adc.obj (.const:.string)
+                  000809b8    00000040     Dem_cfg.obj (.const:Dem_EventConfig)
+                  000809f8    00000039     cputimer.obj (.const:.string)
+                  00080a31    00000001     --HOLE-- [fill = 0]
+                  00080a32    00000038     Cpu_Main.obj (.const:.string)
+                  00080a6a    00000035     mcan.obj (.const:.string)
+                  00080a9f    00000001     --HOLE-- [fill = 0]
+                  00080aa0    00000034     pga.obj (.const:.string)
+                  00080ad4    0000002c     CAN_Encode_tx.obj (.const)
+                  00080b00    00000020     Can.obj (.const:Can_FiltEle_U)
+                  00080b20    00000020     Fim_Cfg.obj (.const:FiM_InhibitionConfig)
+                  00080b40    00000014     tasks.obj (.const:ucExpectedStackBytes$1)
+                  00080b54    0000000d     timers.obj (.const:.string)
+                  00080b61    00000001     --HOLE-- [fill = 0]
+                  00080b62    00000006     timers.obj (.const)
+                  00080b68    00000005     tasks.obj (.const:.string)
 
 .TI.ramfunc 
-*          0    00080830    0000014b     RUN ADDR = 00008000
-                  00080830    0000003a     Nvm.obj (.TI.ramfunc:NvM_WriteBlock)
-                  0008086a    00000036     flash.obj (.TI.ramfunc:Flash_initModule)
-                  000808a0    0000002c     Nvm.obj (.TI.ramfunc:eraseSector0)
-                  000808cc    00000022     flash.obj (.TI.ramfunc:Flash_setWaitstates)
-                  000808ee    00000018     flash.obj (.TI.ramfunc:Flash_disableCache)
-                  00080906    00000017     Nvm.obj (.TI.ramfunc:ClearFSMStatus)
-                  0008091d    00000017     flash.obj (.TI.ramfunc:Flash_disablePrefetch)
-                  00080934    00000017     flash.obj (.TI.ramfunc:Flash_enableCache)
-                  0008094b    00000016     flash.obj (.TI.ramfunc:Flash_enableECC)
-                  00080961    00000016     flash.obj (.TI.ramfunc:Flash_enablePrefetch)
-                  00080977    00000004     sysctl.obj (.TI.ramfunc)
+*          0    00080008    000000ce     RUN ADDR = 00008000
+                  00080008    00000036     flash.obj (.TI.ramfunc:Flash_initModule)
+                  0008003e    00000022     flash.obj (.TI.ramfunc:Flash_setWaitstates)
+                  00080060    00000018     flash.obj (.TI.ramfunc:Flash_disableCache)
+                  00080078    00000017     flash.obj (.TI.ramfunc:Flash_disablePrefetch)
+                  0008008f    00000017     flash.obj (.TI.ramfunc:Flash_enableCache)
+                  000800a6    00000016     flash.obj (.TI.ramfunc:Flash_enableECC)
+                  000800bc    00000016     flash.obj (.TI.ramfunc:Flash_enablePrefetch)
+                  000800d2    00000004     sysctl.obj (.TI.ramfunc)
 
-.text      0    00080980    000038b4     
-                  00080980    000002fe     CAN_Decode_tx.obj (.text:encode_VCU_Message1)
-                  00080c7e    00000211     CAN_Decode_tx.obj (.text:encode_VCU_Message2)
-                  00080e8f    000001c2     mcan.obj (.text:MCAN_msgRAMConfig)
-                  00081051    00000189     FAPI_F28P55x_EABI_v4.00.00.lib : Program.obj (.text:Fapi_issueProgrammingCommand)
-                  000811da    0000017a                                    : Init.obj (.text:Fapi_initializeAPI)
-                  00081354    00000123     sysctl.obj (.text:SysCtl_setClock)
-                  00081477    00000122     mcan.obj (.text:MCAN_writeMsg)
-                  00081599    00000113     Adc.obj (.text:Adc_Init)
-                  000816ac    00000107     IoHwDio.obj (.text:IoHwDio_Proc)
-                  000817b3    00000107     mcan.obj (.text:MCAN_readMsg)
-                  000818ba    000000fe     sysctl.obj (.text:SysCtl_isPLLValid)
-                  000819b8    000000f0     mcan.obj (.text:MCAN_init)
-                  00081aa8    000000eb     gpio.obj (.text:GPIO_setAnalogMode)
-                  00081b93    000000d8     device.obj (.text:Device_enableAllPeripherals)
-                  00081c6b    000000c7     device.obj (.text:Device_init)
-                  00081d32    000000b9     mcan.obj (.text:MCAN_setBitTime)
-                  00081deb    000000a8     Can.obj (.text:can_Init)
-                  00081e93    0000009c     rts2800_fpu32_eabi.lib : fd_add28.asm.obj (.text)
-                  00081f2f    0000009a     Pwm.obj (.text:Pwm_Init)
-                  00081fc9    00000098     mcan.obj (.text:MCAN_readMsgRam)
-                  00082061    00000091     Pwm.obj (.text:Pwm_Init2)
-                  000820f2    0000008b     rts2800_fpu32_eabi.lib : fd_div28.asm.obj (.text)
-                  0008217d    00000089     Can.obj (.text:can_Frame)
-                  00082206    00000088     rts2800_fpu32_eabi.lib : fs_div28.asm.obj (.text)
-                  0008228e    00000083     Can.obj (.text:Can_RxISR)
-                  00082311    00000075     Pwm.obj (.text:EPWM_setADCTriggerSource)
-                  00082386    00000073     sysctl.obj (.text:DCC_setCounterSeeds)
-                  000823f9    00000065     sysctl.obj (.text:SysCtl_getClock)
-                  0008245e    00000063     IoHwAna.obj (.text:IoHwAna_Proc)
-                  000824c1    0000005d     Sci.obj (.text:Uart_Init)
-                  0008251e    0000005d     Sci.obj (.text:Uart_RxISR)
-                  0008257b    0000005c     spi.obj (.text:SPI_setConfig)
-                  000825d7    00000057     mcan.obj (.text:MCAN_writeMsgRam)
-                  0008262e    00000057     Port.obj (.text:Port_Init)
-                  00082685    00000055     Can.obj (.text:Can_Config)
-                  000826da    00000053     Adc.obj (.text:AdcA_ISR)
-                  0008272d    00000052     gpio.obj (.text:GPIO_setPadConfig)
-                  0008277f    0000004f     mcan.obj (.text:MCAN_addStdMsgIDFilter)
-                  000827ce    0000004e     Adc.obj (.text:AdcB_ISR)
-                  0008281c    0000004b     Pwm.obj (.text:EPWM_setInterruptSource)
-                  00082867    00000049     Spi.obj (.text:Spi_Config)
-                  000828b0    00000049     Can.obj (.text:can_Transmit)
-                  000828f9    00000047     sysctl.obj (.text:SysCtl_selectOscSource)
-                  00082940    00000047     Spi.obj (.text:spiATxISR)
-                  00082987    00000046     Adc.obj (.text:ADC_setupSOC)
-                  000829cd    00000046     sysctl.obj (.text:SysCtl_selectXTAL)
-                  00082a13    00000045     sci.obj (.text:SCI_clearInterruptStatus)
-                  00082a58    00000044     pga.obj (.text:PGA_setOffsetTrimPMOS)
-                  00082a9c    00000044     sci.obj (.text:SCI_enableInterrupt)
-                  00082ae0    00000043     Pwm.obj (.text:epwm2ISR)
-                  00082b23    00000042     Adc.obj (.text:AdcC_ISR)
-                  00082b65    00000041     pga.obj (.text:PGA_setOffsetTrimNMOS)
-                  00082ba6    00000040     Pwm.obj (.text:EPWM_setActionQualifierAction)
-                  00082be6    00000040     sysctl.obj (.text:SysCtl_pollX1Counter)
-                  00082c26    0000003e     adc.obj (.text:ADC_setVREF)
-                  00082c64    0000003e     Pwm.obj (.text:EPWM_setCounterCompareShadowLoadMode)
-                  00082ca2    0000003e     sci.obj (.text:SCI_setConfig)
-                  00082ce0    0000003e     Spi.obj (.text:spiARxISR)
-                  00082d1e    0000003d     interrupt.obj (.text:Interrupt_initModule)
-                  00082d5b    0000003b     Pwm.obj (.text:EPWM_isBaseValid)
-                  00082d96    0000003a     Pwm.obj (.text:EPWM_setADCTriggerEventPrescale)
-                  00082dd0    0000003a     FAPI_F28P55x_EABI_v4.00.00.lib : Async.obj (.text:Fapi_issueAsyncCommandWithAddress)
-                  00082e0a    00000037     Dem.obj (.text:Check_ADC_Fault)
-                  00082e41    00000037     Pwm.obj (.text:EPWM_setFallingEdgeDeadBandDelayInput)
-                  00082e78    00000037     gpio.obj (.text:GPIO_setPinConfig)
-                  00082eaf    00000037     gpio.obj (.text:GPIO_setQualificationMode)
-                  00082ee6    00000037     interrupt.obj (.text:Interrupt_enable)
-                  00082f1d    00000036     Dem.obj (.text:Dem_ReportErrorStatus)
-                  00082f53    00000036     spi.obj (.text:SPI_clearInterruptStatus)
-                  00082f89    00000036     CpuTimer.obj (.text:configCPUTimer)
-                  00082fbf    00000035     CpuTimer.obj (.text:cpuTimer0ISR)
-                  00082ff4    00000033     mcan.obj (.text:MCAN_enableIntr)
-                  00083027    00000033     mcan.obj (.text:MCAN_selectIntrLine)
-                  0008305a    00000032     Dem.obj (.text:Dem_Init)
-                  0008308c    00000031     gpio.obj (.text:GPIO_setDirectionMode)
-                  000830bd    0000002f     Adc.obj (.text:ADC_setInterruptSource)
-                  000830ec    0000002f     spi.obj (.text:SPI_enableInterrupt)
-                  0008311b    0000002e     rts2800_fpu32_eabi.lib : copy_decompress_lzss.c.obj (.text:decompress:lzss)
-                  00083149    0000002d     Spi.obj (.text:spi_Init)
-                  00083176    0000002c     Pwm.obj (.text:EPWM_setDeadBandDelayMode)
-                  000831a2    0000002c     Dio.obj (.text:GPIO_isPinValid)
-                  000831ce    0000002c     Port.obj (.text:GPIO_isPinValid)
-                  000831fa    0000002c     Pwm.obj (.text:GPIO_isPinValid)
-                  00083226    0000002c     gpio.obj (.text:GPIO_isPinValid)
-                  00083252    0000002c     mcan.obj (.text:MCAN_txBufAddReq)
-                  0008327e    0000002b     rts2800_fpu32_eabi.lib : autoinit.c.obj (.text:__TI_auto_init_nobinit_nopinit)
-                  000832a9    0000002a     FAPI_F28P55x_EABI_v4.00.00.lib : Utilities.obj (.text:Write_32bp)
-                  000832d3    0000002a     rts2800_fpu32_eabi.lib : fd_cmp28.asm.obj (.text)
-                  000832fd    00000029     mcan.obj (.text:MCAN_enableIntrLine)
-                  00083326    00000029     Can.obj (.text:SysCtl_setMCANClk)
-                  0008334f    00000029     rts2800_fpu32_eabi.lib : exit.c.obj (.text)
-                  00083378    00000028     Adc.obj (.text:Adc_StartConversion)
-                  000833a0    00000028     Pwm.obj (.text:EPWM_setInterruptEventCount)
-                  000833c8    00000027     Pwm.obj (.text:EPWM_setRisingEdgeDeadBandDelayInput)
-                  000833ef    00000027     Dio.obj (.text:GPIO_writePin)
-                  00083416    00000027     Port.obj (.text:GPIO_writePin)
-                  0008343d    00000027     Pwm.obj (.text:GPIO_writePin)
-                  00083464    00000027     Pwm.obj (.text:setdutycycle)
-                  0008348b    00000026     Sci.obj (.text:SCI_setFIFOInterruptLevel)
-                  000834b1    00000026     Spi.obj (.text:SPI_setFIFOInterruptLevel)
-                  000834d7    00000026     FAPI_F28P55x_EABI_v4.00.00.lib : Utilities.obj (.text:Write_32)
-                  000834fd    00000025     sysctl.obj (.text:SysCtl_selectXTALSingleEnded)
-                  00083522    00000024     sysctl.obj (.text:DCC_enableSingleShotMode)
-                  00083546    00000024     Pwm.obj (.text:EPWM_setDeadBandDelayPolarity)
-                  0008356a    00000024     FAPI_F28P55x_EABI_v4.00.00.lib : Async.obj (.text:Fapi_issueAsyncCommand)
-                  0008358e    00000023     Dio.obj (.text:GPIO_readPin)
-                  000835b1    00000022     Adc.obj (.text:ADC_readResult)
-                  000835d3    00000022     Pwm.obj (.text:EPWM_setCounterCompareValue)
-                  000835f5    00000022     SchM.obj (.text:SchM_Task10ms)
-                  00083617    00000021     CpuTimer.obj (.text:CpuTimer_init)
-                  00083638    00000021     FAPI_F28P55x_EABI_v4.00.00.lib : FlashStateMachine.obj (.text:Fapi_setupBankSectorEnable)
-                  00083659    00000020     Adc.obj (.text:ADC_enableInterrupt)
-                  00083679    0000001f     Adc.obj (.text:ADC_isBaseValid)
-                  00083698    0000001f     adc.obj (.text:ADC_isBaseValid)
-                  000836b7    0000001f     mcan.obj (.text:MCAN_clearNewDataStatus)
-                  000836d6    0000001f     mcan.obj (.text:MCAN_isMemInitDone)
-                  000836f5    0000001f     rts2800_fpu32_eabi.lib : fd_tol28.asm.obj (.text)
-                  00083714    0000001e     sysctl.obj (.text:DCC_setCounter0ClkSource)
-                  00083732    0000001e     sysctl.obj (.text:DCC_setCounter1ClkSource)
-                  00083750    0000001e     Pwm.obj (.text:EPWM_setPhaseShift)
-                  0008376e    0000001e     interrupt.obj (.text:Interrupt_initVectorTable)
-                  0008378c    0000001e     Sci.obj (.text:SCI_readCharBlockingFIFO)
-                  000837aa    0000001e     SchM.obj (.text:SchM_Start)
-                  000837c8    0000001d     Pwm.obj (.text:EPWM_setDeadBandCounterClock)
-                  000837e5    0000001d     Pwm.obj (.text:EPWM_setFallingEdgeDelayCount)
-                  00083802    0000001d     Pwm.obj (.text:EPWM_setRisingEdgeDelayCount)
-                  0008381f    0000001d     mcan.obj (.text:MCAN_getNewDataStatus)
-                  0008383c    0000001d     Sci.obj (.text:SCI_enableFIFO)
-                  00083859    0000001d     RunTime.obj (.text:initCpuTimer1FreeRun)
-                  00083876    0000001d     rts2800_fpu32_eabi.lib : memcpy.c.obj (.text)
-                  00083893    0000001c     Pwm.obj (.text:EPWM_enableADCTrigger)
-                  000838af    0000001c     Pwm.obj (.text:EPWM_setClockPrescaler)
-                  000838cb    0000001c     FAPI_F28P55x_EABI_v4.00.00.lib : FlashStateMachine.obj (.text:Fapi_CheckLinkPointers)
-                  000838e7    0000001b     Spi.obj (.text:spi_InitB)
-                  00083902    0000001a     CpuTimer.obj (.text:CPUTimer_startTimer)
-                  0008391c    0000001a     RunTime.obj (.text:CPUTimer_startTimer)
-                  00083936    0000001a     device.obj (.text:Device_initGPIO)
-                  00083950    0000001a     mcan.obj (.text:MCAN_clearInterrupt)
-                  0008396a    0000001a     sysctl.obj (.text:SysCtl_getLowSpeedClock)
-                  00083984    0000001a     CpuTimer.obj (.text:initCPUTimers)
-                  0008399e    00000019     mcan.obj (.text:MCAN_setOpMode)
-                  000839b7    00000019     mcan.obj (.text:MCAN_writeProtectedRegAccessLock)
-                  000839d0    00000019     mcan.obj (.text:MCAN_writeProtectedRegAccessUnlock)
-                  000839e9    00000019     Spi.obj (.text:SPI_writeDataBlockingFIFO)
-                  00083a02    00000019     sysctl.obj (.text:SysCtl_setPLLSysClk)
-                  00083a1b    00000018     sci.obj (.text:SCI_disableModule)
-                  00083a33    00000018     Sci.obj (.text:SCI_performSoftwareReset)
-                  00083a4b    00000018     sci.obj (.text:SCI_performSoftwareReset)
-                  00083a63    00000018     Sci.obj (.text:SCI_resetChannels)
-                  00083a7b    00000018     Sci.obj (.text:SCI_resetRxFIFO)
-                  00083a93    00000018     Sci.obj (.text:SCI_resetTxFIFO)
-                  00083aab    00000018     Spi.obj (.text:SPI_disableFIFO)
-                  00083ac3    00000018     Spi.obj (.text:SPI_enableFIFO)
-                  00083adb    00000018     Pwm.obj (.text:SysCtl_disablePeripheral)
-                  00083af3    00000017     Adc.obj (.text:ADC_clearInterruptStatus)
-                  00083b0a    00000017     Adc.obj (.text:ADC_forceSOC)
-                  00083b21    00000017     CpuTimer.obj (.text:CPUTimer_isBaseValid)
-                  00083b38    00000017     cputimer.obj (.text:CPUTimer_isBaseValid)
-                  00083b4f    00000017     RunTime.obj (.text:CPUTimer_isBaseValid)
-                  00083b66    00000017     CpuTimer.obj (.text:CPUTimer_setPreScaler)
-                  00083b7d    00000017     RunTime.obj (.text:CPUTimer_setPreScaler)
-                  00083b94    00000017     mcan.obj (.text:HW_WR_FIELD32_RAW)
-                  00083bab    00000017     mcan.obj (.text:MCAN_getOpMode)
-                  00083bc2    00000017     pga.obj (.text:PGA_isBaseValid)
-                  00083bd9    00000017     Sci.obj (.text:SCI_isBaseValid)
-                  00083bf0    00000017     sci.obj (.text:SCI_isBaseValid)
-                  00083c07    00000017     Adc.obj (.text:SysCtl_enablePeripheral)
-                  00083c1e    00000017     Pwm.obj (.text:SysCtl_enablePeripheral)
-                  00083c35    00000017     device.obj (.text:SysCtl_enablePeripheral)
-                  00083c4c    00000017     sysctl.obj (.text:SysCtl_enablePeripheral)
-                  00083c63    00000017     rts2800_fpu32_eabi.lib : boot28.asm.obj (.text)
-                  00083c7a    00000017                            : u_tofd28.asm.obj (.text)
-                  00083c91    00000016     Adc.obj (.text:ADC_setInterruptPulseMode)
-                  00083ca7    00000016     Adc.obj (.text:ADC_setPrescaler)
-                  00083cbd    00000016     sysctl.obj (.text:DCC_disableDoneSignal)
-                  00083cd3    00000016     interrupt.obj (.text:Interrupt_defaultHandler)
-                  00083ce9    00000015     CpuTimer.obj (.text:CPUTimer_enableInterrupt)
-                  00083cfe    00000015     sysctl.obj (.text:DCC_clearDoneFlag)
-                  00083d13    00000015     sysctl.obj (.text:DCC_clearErrorFlag)
-                  00083d28    00000015     sysctl.obj (.text:DCC_disableErrorSignal)
-                  00083d3d    00000015     sysctl.obj (.text:DCC_isBaseValid)
-                  00083d52    00000015     Dio.obj (.text:Dio_WriteChannel)
-                  00083d67    00000015     device.obj (.text:GPIO_unlockPortConfig)
-                  00083d7c    00000015     mcan.obj (.text:MCAN_clearIntrStatus)
-                  00083d91    00000015     mcan.obj (.text:MCAN_isBaseValid)
-                  00083da6    00000015     Spi.obj (.text:SPI_readDataBlockingFIFO)
-                  00083dbb    00000015     SchM.obj (.text:SchM_Init)
-                  00083dd0    00000014     CpuTimer.obj (.text:CPUTimer_reloadTimerCounter)
-                  00083de4    00000014     RunTime.obj (.text:CPUTimer_reloadTimerCounter)
-                  00083df8    00000014     CpuTimer.obj (.text:CPUTimer_stopTimer)
-                  00083e0c    00000014     RunTime.obj (.text:CPUTimer_stopTimer)
-                  00083e20    00000014     sysctl.obj (.text:DCC_disableModule)
-                  00083e34    00000014     sysctl.obj (.text:DCC_enableModule)
-                  00083e48    00000014     Pwm.obj (.text:EPWM_setTimeBaseCounterMode)
-                  00083e5c    00000014     Pwm.obj (.text:EPWM_setTimeBasePeriod)
-                  00083e70    00000014     mcan.obj (.text:MCAN_getDataSize)
-                  00083e84    00000014     mcan.obj (.text:MCAN_getMsgObjSize)
-                  00083e98    00000014     Sci.obj (.text:SCI_getRxFIFOStatus)
-                  00083eac    00000014     Spi.obj (.text:SPI_getRxFIFOStatus)
-                  00083ec0    00000014     Spi.obj (.text:SPI_getTxFIFOStatus)
-                  00083ed4    00000013     Adc.obj (.text:ADC_enableConverter)
-                  00083ee7    00000013     cputimer.obj (.text:CPUTimer_setEmulationMode)
-                  00083efa    00000013     Pwm.obj (.text:EPWM_clearEventTriggerInterruptFlag)
-                  00083f0d    00000013     Pwm.obj (.text:EPWM_enableInterrupt)
-                  00083f20    00000013     mcan.obj (.text:MCAN_getIntrStatus)
-                  00083f33    00000013     Sci.obj (.text:SCI_enableModule)
-                  00083f46    00000013     sci.obj (.text:SCI_enableModule)
-                  00083f59    00000013     Spi.obj (.text:SPI_isBaseValid)
-                  00083f6c    00000013     spi.obj (.text:SPI_isBaseValid)
-                  00083f7f    00000012     Pwm.obj (.text:EPWM_setTimeBaseCounter)
-                  00083f91    00000011     CpuTimer.obj (.text:CPUTimer_setPeriod)
-                  00083fa2    00000011     RunTime.obj (.text:CPUTimer_setPeriod)
-                  00083fb3    00000011     Pwm.obj (.text:EPWM_disablePhaseShiftLoad)
-                  00083fc4    00000011     FAPI_F28P55x_EABI_v4.00.00.lib : FlashStateMachine.obj (.text:Fapi_issueFsmCommand)
-                  00083fd5    00000011     Spi.obj (.text:SPI_enableModule)
-                  00083fe6    00000011     Nvm.obj (.text:flash_Init)
-                  00083ff7    00000010     FAPI_F28P55x_EABI_v4.00.00.lib : Utilities.obj (.text:Fapi_regReadback)
-                  00084007    00000010     flash.obj (.text:Flash_isCtrlBaseValid)
-                  00084017    00000010     flash.obj (.text:Flash_isECCBaseValid)
-                  00084027    00000010     Sci.obj (.text:SCI_getRxStatus)
-                  00084037    00000010     Cpu_Main.obj (.text:main)
-                  00084047    0000000f     Can.obj (.text:Can_IntrConfig)
-                  00084056    0000000f     Can.obj (.text:Interrupt_register)
-                  00084065    0000000f     Sci.obj (.text:Interrupt_register)
-                  00084074    0000000f     Spi.obj (.text:Interrupt_register)
-                  00084083    0000000f     Adc.obj (.text:Interrupt_register)
-                  00084092    0000000f     CpuTimer.obj (.text:Interrupt_register)
-                  000840a1    0000000f     Pwm.obj (.text:Interrupt_register)
-                  000840b0    0000000f     IoHwAna.obj (.text:IoHwAna_Init)
-                  000840bf    0000000f     SchM.obj (.text:SchM_Task1ms)
-                  000840ce    0000000e     rts2800_fpu32_eabi.lib : fd_sub28.asm.obj (.text)
-                  000840dc    0000000d     FAPI_F28P55x_EABI_v4.00.00.lib : FlashStateMachine.obj (.text:Fapi_checkFsmForReady)
-                  000840e9    0000000d     mcan.obj (.text:HW_RD_FIELD32_RAW)
-                  000840f6    0000000d     interrupt.obj (.text:Interrupt_disableGlobal)
-                  00084103    0000000d     Can.obj (.text:Interrupt_enableGlobal)
-                  00084110    0000000d     Spi.obj (.text:Interrupt_enableGlobal)
-                  0008411d    0000000d     interrupt.obj (.text:Interrupt_enableGlobal)
-                  0008412a    0000000d     IoHwDio.obj (.text:IoHwDio_Write)
-                  00084137    0000000d     Pwm.obj (.text:PWM_GlobalInit)
-                  00084144    0000000d     device.obj (.text:SysCtl_setLowSpeedClock)
-                  00084151    0000000d     rts2800_fpu32_eabi.lib : copy_zero_init.c.obj (.text:decompress:ZI:__TI_zero_init_nomemset)
-                  0008415e    0000000c                            : args_main.c.obj (.text)
-                  0008416a    0000000b     device.obj (.text:SysCtl_disableWatchdog)
-                  00084175    0000000b     sysctl.obj (.text:SysCtl_isMCDClockFailureDetected)
-                  00084180    0000000a     interrupt.obj (.text:Interrupt_illegalOperationHandler)
-                  0008418a    0000000a     interrupt.obj (.text:Interrupt_nmiHandler)
-                  00084194    0000000a     IoHwDio.obj (.text:IoHwDio_Read)
-                  0008419e    00000009     EcuM.obj (.text:EcuM_Init)
-                  000841a7    00000009     rts2800_fpu32_eabi.lib : _lock.c.obj (.text)
-                  000841b0    00000008     Spi.obj (.text:TransmitA)
-                  000841b8    00000008     rts2800_fpu32_eabi.lib : copy_decompress_none.c.obj (.text:decompress:none)
-                  000841c0    00000008     f28p55x_codestartbranch.obj (.text)
-                  000841c8    00000007     device.obj (.text:ASysCtl_lockVREG)
-                  000841cf    00000007     RunTime.obj (.text:CpuTimer1_init)
-                  000841d6    00000007     Dio.obj (.text:Dio_ReadChannel)
-                  000841dd    00000007     mcan.obj (.text:HW_RD_REG32_RAW)
-                  000841e4    00000007     mcan.obj (.text:HW_WR_REG32_RAW)
-                  000841eb    00000007     sysctl.obj (.text:SysCtl_resetMCD)
-                  000841f2    00000007     device.obj (.text:__error__)
-                  000841f9    00000006     FAPI_F28P55x_EABI_v4.00.00.lib : FlashStateMachine.obj (.text:Fapi_setActiveFlashBank)
-                  000841ff    00000006     Can.obj (.text:Interrupt_clearACKGroup)
-                  00084205    00000006     Sci.obj (.text:Interrupt_clearACKGroup)
-                  0008420b    00000006     Spi.obj (.text:Interrupt_clearACKGroup)
-                  00084211    00000006     Adc.obj (.text:Interrupt_clearACKGroup)
-                  00084217    00000006     CpuTimer.obj (.text:Interrupt_clearACKGroup)
-                  0008421d    00000006     Pwm.obj (.text:Interrupt_clearACKGroup)
-                  00084223    00000004     FAPI_F28P55x_EABI_v4.00.00.lib : FlashStateMachine.obj (.text:Fapi_getFsmStatus)
-                  00084227    00000004     CpuTimer.obj (.text:ResetTimerFlag)
-                  0008422b    00000004     CpuTimer.obj (.text:getTimerFlag)
-                  0008422f    00000002     rts2800_fpu32_eabi.lib : pre_init.c.obj (.text)
-                  00084231    00000001     c2000ware_libraries.obj (.text:C2000Ware_libraries_init)
-                  00084232    00000001     SchM.obj (.text:SchM_Task100us)
-                  00084233    00000001     rts2800_fpu32_eabi.lib : startup.c.obj (.text)
+.freertosStaticStack 
+*          0    00000128    00000200     UNINITIALIZED
+                  00000128    00000200     c2000_freertos.obj (.freertosStaticStack)
+
+.freertosHeap 
+*          0    0000c000    00002000     UNINITIALIZED
+                  0000c000    00002000     c2000_freertos.obj (.freertosHeap)
+
+.text      0    00080b70    00004c8c     
+                  00080b70    000005c3     CAN_Encode_tx.obj (.text:encode_VCU_Message1)
+                  00081133    00000368     CAN_Encode_tx.obj (.text:encode_VCU_Message2)
+                  0008149b    000001c2     mcan.obj (.text:MCAN_msgRAMConfig)
+                  0008165d    0000017a     FAPI_F28P55x_EABI_v4.00.00.lib : Init.obj (.text:Fapi_initializeAPI)
+                  000817d7    0000014d     CAN_Decode_rx.obj (.text:decode_MCU_Message1)
+                  00081924    0000014b     Can.obj (.text:can_Init)
+                  00081a6f    00000133     IoHwDio.obj (.text:IoHwDio_Proc)
+                  00081ba2    00000123     sysctl.obj (.text:SysCtl_setClock)
+                  00081cc5    00000122     mcan.obj (.text:MCAN_writeMsg)
+                  00081de7    00000107     mcan.obj (.text:MCAN_readMsg)
+                  00081eee    00000104     Adc.obj (.text:Adc_Init)
+                  00081ff2    00000101     tasks.obj (.text:xTaskIncrementTick)
+                  000820f3    000000fe     sysctl.obj (.text:SysCtl_isPLLValid)
+                  000821f1    000000f6     tasks.obj (.text:xTaskResumeAll)
+                  000822e7    000000f0     mcan.obj (.text:MCAN_init)
+                  000823d7    000000eb     gpio.obj (.text:GPIO_setAnalogMode)
+                  000824c2    000000d8     device.obj (.text:Device_enableAllPeripherals)
+                  0008259a    000000d0     tasks.obj (.text:xTaskRemoveFromEventList)
+                  0008266a    000000c7     device.obj (.text:Device_init)
+                  00082731    000000bb     Can.obj (.text:Can_Config)
+                  000827ec    000000b9     mcan.obj (.text:MCAN_setBitTime)
+                  000828a5    000000b4     port.obj (.text:pxPortInitialiseStack)
+                  00082959    000000a7     timers.obj (.text:prvProcessReceivedCommands)
+                  00082a00    000000a7     queue.obj (.text:xQueueReceive)
+                  00082aa7    0000009c     rts2800_fpu32_eabi.lib : fd_add28.asm.obj (.text)
+                  00082b43    00000098     mcan.obj (.text:MCAN_readMsgRam)
+                  00082bdb    00000091     Pwm.obj (.text:Pwm_Init2)
+                  00082c6c    0000008f     heap_4.obj (.text:pvPortMalloc)
+                  00082cfb    0000008c     tasks.obj (.text:prvAddNewTaskToReadyList)
+                  00082d87    0000008b     rts2800_fpu32_eabi.lib : fd_div28.asm.obj (.text)
+                  00082e12    00000089     Can.obj (.text:can_Frame)
+                  00082e9b    00000088     rts2800_fpu32_eabi.lib : fs_div28.asm.obj (.text)
+                  00082f23    00000087     Can.obj (.text:CanB_RxISR)
+                  00082faa    00000087     Port.obj (.text:Port_Init)
+                  00083031    00000087     portasm.obj (.text)
+                  000830b8    00000083     Can.obj (.text:CanA_RxISR)
+                  0008313b    00000083     queue.obj (.text:xQueueGenericReset)
+                  000831be    0000007f     Can.obj (.text:can_Transmit)
+                  0008323d    00000075     Pwm.obj (.text:EPWM_setADCTriggerSource)
+                  000832b2    00000073     sysctl.obj (.text:DCC_setCounterSeeds)
+                  00083325    00000072     tasks.obj (.text:prvInitialiseNewTask)
+                  00083397    0000006e     HighSideDriver.obj (.text:HighSideDriver_Set_Output_Ctrl_Reg)
+                  00083405    00000068     tasks.obj (.text:prvCreateIdleTasks)
+                  0008346d    00000065     sysctl.obj (.text:SysCtl_getClock)
+                  000834d2    00000060     tasks.obj (.text:vTaskSwitchContext)
+                  00083532    0000005d     Sci.obj (.text:Uart_RxISR)
+                  0008358f    0000005c     spi.obj (.text:SPI_setConfig)
+                  000835eb    0000005a     Dem.obj (.text:Dem_Init)
+                  00083645    0000005a     tasks.obj (.text:prvAddCurrentTaskToDelayedList)
+                  0008369f    00000057     mcan.obj (.text:MCAN_writeMsgRam)
+                  000836f6    00000053     Adc.obj (.text:AdcA_ISR)
+                  00083749    00000052     gpio.obj (.text:GPIO_setPadConfig)
+                  0008379b    00000050     queue.obj (.text:prvUnlockQueue)
+                  000837eb    0000004f     mcan.obj (.text:MCAN_addStdMsgIDFilter)
+                  0008383a    0000004e     Adc.obj (.text:AdcB_ISR)
+                  00083888    0000004b     Pwm.obj (.text:EPWM_setInterruptSource)
+                  000838d3    0000004a     HighSideDriver.obj (.text:HighSideDriver_Proc_10ms)
+                  0008391d    0000004a     Sci.obj (.text:Uart_Init)
+                  00083967    00000047     Dem.obj (.text:Dem_FindOrCreateEntry)
+                  000839ae    00000047     sysctl.obj (.text:SysCtl_selectOscSource)
+                  000839f5    00000046     Adc.obj (.text:ADC_setupSOC)
+                  00083a3b    00000046     sysctl.obj (.text:SysCtl_selectXTAL)
+                  00083a81    00000045     sci.obj (.text:SCI_clearInterruptStatus)
+                  00083ac6    00000044     pga.obj (.text:PGA_setOffsetTrimPMOS)
+                  00083b0a    00000044     sci.obj (.text:SCI_enableInterrupt)
+                  00083b4e    00000044     Cpu_Main.obj (.text:main)
+                  00083b92    00000043     Spi.obj (.text:SPI_Init)
+                  00083bd5    00000043     Pwm.obj (.text:epwm2ISR)
+                  00083c18    00000043     timers.obj (.text:prvProcessTimerOrBlockTask)
+                  00083c5b    00000042     Adc.obj (.text:AdcC_ISR)
+                  00083c9d    00000041     pga.obj (.text:PGA_setOffsetTrimNMOS)
+                  00083cde    00000040     Pwm.obj (.text:EPWM_setActionQualifierAction)
+                  00083d1e    00000040     sysctl.obj (.text:SysCtl_pollX1Counter)
+                  00083d5e    00000040     tasks.obj (.text:xTaskDelayUntil)
+                  00083d9e    0000003e     adc.obj (.text:ADC_setVREF)
+                  00083ddc    0000003e     Pwm.obj (.text:EPWM_setCounterCompareShadowLoadMode)
+                  00083e1a    0000003e     sci.obj (.text:SCI_setConfig)
+                  00083e58    0000003e     heap_4.obj (.text:prvInsertBlockIntoFreeList)
+                  00083e96    0000003d     interrupt.obj (.text:Interrupt_initModule)
+                  00083ed3    0000003c     queue.obj (.text:vQueueAddToRegistry)
+                  00083f0f    0000003b     Pwm.obj (.text:EPWM_isBaseValid)
+                  00083f4a    0000003b     Fim.obj (.text:FiM_DemTriggerOnEventStatus)
+                  00083f85    0000003a     Pwm.obj (.text:EPWM_setADCTriggerEventPrescale)
+                  00083fbf    0000003a     Fim.obj (.text:FiM_Init)
+                  00083ff9    0000003a     heap_4.obj (.text:prvHeapInit)
+                  00084033    00000037     gpio.obj (.text:GPIO_setPinConfig)
+                  0008406a    00000037     gpio.obj (.text:GPIO_setQualificationMode)
+                  000840a1    00000037     interrupt.obj (.text:Interrupt_enable)
+                  000840d8    00000036     CpuTimer.obj (.text:configCPUTimer)
+                  0008410e    00000035     CpuTimer.obj (.text:cpuTimer0ISR)
+                  00084143    00000035     tasks.obj (.text:prvCreateTask)
+                  00084178    00000035     tasks.obj (.text:xTaskCheckForTimeOut)
+                  000841ad    00000034     timers.obj (.text:prvInsertTimerInActiveList)
+                  000841e1    00000034     list.obj (.text:vListInsert)
+                  00084215    00000033     mcan.obj (.text:MCAN_enableIntr)
+                  00084248    00000033     mcan.obj (.text:MCAN_selectIntrLine)
+                  0008427b    00000032     Dem.obj (.text:Dem_UpdateEvent)
+                  000842ad    00000031     Dem.obj (.text:Dem_GetEventStatus)
+                  000842de    00000031     gpio.obj (.text:GPIO_setDirectionMode)
+                  0008430f    00000030     port.obj (.text:vPortSetupTimerInterrupt)
+                  0008433f    00000030     tasks.obj (.text:vTaskPlaceOnEventListRestricted)
+                  0008436f    0000002f     Adc.obj (.text:ADC_setInterruptSource)
+                  0008439e    0000002f     queue.obj (.text:vQueueWaitForMessageRestricted)
+                  000843cd    0000002f     timers.obj (.text:xTimerCreateTimerTask)
+                  000843fc    0000002e     rts2800_fpu32_eabi.lib : copy_decompress_lzss.c.obj (.text:decompress:lzss)
+                  0008442a    0000002e     timers.obj (.text:prvCheckForValidListAndQueue)
+                  00084458    0000002c     Spi.obj (.text:GPIO_isPinValid)
+                  00084484    0000002c     Port.obj (.text:GPIO_isPinValid)
+                  000844b0    0000002c     Dio.obj (.text:GPIO_isPinValid)
+                  000844dc    0000002c     Pwm.obj (.text:GPIO_isPinValid)
+                  00084508    0000002c     gpio.obj (.text:GPIO_isPinValid)
+                  00084534    0000002c     mcan.obj (.text:MCAN_txBufAddReq)
+                  00084560    0000002c     tasks.obj (.text:prvCreateStaticTask)
+                  0008458c    0000002c     tasks.obj (.text:prvInitialiseTaskLists)
+                  000845b8    0000002b     rts2800_fpu32_eabi.lib : autoinit.c.obj (.text:__TI_auto_init_nobinit_nopinit)
+                  000845e3    0000002a     FAPI_F28P55x_EABI_v4.00.00.lib : Utilities.obj (.text:Write_32bp)
+                  0008460d    0000002a     rts2800_fpu32_eabi.lib : fd_cmp28.asm.obj (.text)
+                  00084637    0000002a     heap_4.obj (.text:vPortFree)
+                  00084661    00000029     mcan.obj (.text:MCAN_enableIntrLine)
+                  0008468a    00000029     Can.obj (.text:SysCtl_setMCANClk)
+                  000846b3    00000029     rts2800_fpu32_eabi.lib : exit.c.obj (.text)
+                  000846dc    00000028     Pwm.obj (.text:EPWM_setInterruptEventCount)
+                  00084704    00000028     Spi.obj (.text:Spi_Read_HighSideDriver)
+                  0008472c    00000027     Spi.obj (.text:GPIO_writePin)
+                  00084753    00000027     Port.obj (.text:GPIO_writePin)
+                  0008477a    00000027     Dio.obj (.text:GPIO_writePin)
+                  000847a1    00000027     Pwm.obj (.text:GPIO_writePin)
+                  000847c8    00000026     Sci.obj (.text:SCI_setFIFOInterruptLevel)
+                  000847ee    00000026     FAPI_F28P55x_EABI_v4.00.00.lib : Utilities.obj (.text:Write_32)
+                  00084814    00000026     timers.obj (.text:prvProcessExpiredTimer)
+                  0008483a    00000026     list.obj (.text:uxListRemove)
+                  00084860    00000025     sysctl.obj (.text:SysCtl_selectXTALSingleEnded)
+                  00084885    00000025     queue.obj (.text:xQueueGenericCreateStatic)
+                  000848aa    00000024     sysctl.obj (.text:DCC_enableSingleShotMode)
+                  000848ce    00000023     Dio.obj (.text:GPIO_readPin)
+                  000848f1    00000023     HighSideDriver.obj (.text:HighSideDriver_ReceiveData)
+                  00084914    00000023     queue.obj (.text:prvInitialiseNewQueue)
+                  00084937    00000022     Adc.obj (.text:ADC_readResult)
+                  00084959    00000022     Pwm.obj (.text:EPWM_setCounterCompareValue)
+                  0008497b    00000021     CpuTimer.obj (.text:CpuTimer_init)
+                  0008499c    00000021     queue.obj (.text:prvCopyDataFromQueue)
+                  000849bd    00000020     Adc.obj (.text:ADC_enableInterrupt)
+                  000849dd    00000020     timers.obj (.text:prvReloadTimer)
+                  000849fd    0000001f     Adc.obj (.text:ADC_isBaseValid)
+                  00084a1c    0000001f     adc.obj (.text:ADC_isBaseValid)
+                  00084a3b    0000001f     HighSideDriver.obj (.text:HighSideDriver_Init)
+                  00084a5a    0000001f     mcan.obj (.text:MCAN_clearNewDataStatus)
+                  00084a79    0000001f     mcan.obj (.text:MCAN_isMemInitDone)
+                  00084a98    0000001f     rts2800_fpu32_eabi.lib : fd_toll28.asm.obj (.text)
+                  00084ab7    0000001f     tasks.obj (.text:xTaskCreateStatic)
+                  00084ad6    0000001e     sysctl.obj (.text:DCC_setCounter0ClkSource)
+                  00084af4    0000001e     sysctl.obj (.text:DCC_setCounter1ClkSource)
+                  00084b12    0000001e     Pwm.obj (.text:EPWM_setPhaseShift)
+                  00084b30    0000001e     interrupt.obj (.text:Interrupt_initVectorTable)
+                  00084b4e    0000001e     Sci.obj (.text:SCI_readCharBlockingFIFO)
+                  00084b6c    0000001e     rts2800_fpu32_eabi.lib : ll_cmp28.asm.obj (.text)
+                  00084b8a    0000001d     HighSideDriver.obj (.text:HighSideDriver_TransmitData)
+                  00084ba7    0000001d     mcan.obj (.text:MCAN_getNewDataStatus)
+                  00084bc4    0000001d     Sci.obj (.text:SCI_enableFIFO)
+                  00084be1    0000001d     RunTime.obj (.text:initCpuTimer1FreeRun)
+                  00084bfe    0000001d     timers.obj (.text:prvSwitchTimerLists)
+                  00084c1b    0000001d     rts2800_fpu32_eabi.lib : i_tofd28.asm.obj (.text)
+                  00084c38    0000001d                            : memcpy.c.obj (.text)
+                  00084c55    0000001d     tasks.obj (.text:vTaskStartScheduler)
+                  00084c72    0000001c     Pwm.obj (.text:EPWM_enableADCTrigger)
+                  00084c8e    0000001c     Pwm.obj (.text:EPWM_setClockPrescaler)
+                  00084caa    0000001c     rts2800_fpu32_eabi.lib : fs_tofdfpu32.asm.obj (.text)
+                  00084cc6    0000001c     tasks.obj (.text:xTaskCreate)
+                  00084ce2    0000001b     Can.obj (.text:Can_IntrConfig)
+                  00084cfd    0000001a     CpuTimer.obj (.text:CPUTimer_startTimer)
+                  00084d17    0000001a     port.obj (.text:CPUTimer_startTimer)
+                  00084d31    0000001a     RunTime.obj (.text:CPUTimer_startTimer)
+                  00084d4b    0000001a     device.obj (.text:Device_initGPIO)
+                  00084d65    0000001a     mcan.obj (.text:MCAN_clearInterrupt)
+                  00084d7f    0000001a     Spi.obj (.text:Spi_Write_HighSideDriver)
+                  00084d99    0000001a     sysctl.obj (.text:SysCtl_getLowSpeedClock)
+                  00084db3    0000001a     CpuTimer.obj (.text:initCPUTimers)
+                  00084dcd    00000019     Dem.obj (.text:Dem_FillFreezeFrame)
+                  00084de6    00000019     mcan.obj (.text:MCAN_setOpMode)
+                  00084dff    00000019     mcan.obj (.text:MCAN_writeProtectedRegAccessLock)
+                  00084e18    00000019     mcan.obj (.text:MCAN_writeProtectedRegAccessUnlock)
+                  00084e31    00000019     Spi.obj (.text:SPI_writeDataBlockingFIFO)
+                  00084e4a    00000019     sysctl.obj (.text:SysCtl_setPLLSysClk)
+                  00084e63    00000018     sci.obj (.text:SCI_disableModule)
+                  00084e7b    00000018     Sci.obj (.text:SCI_performSoftwareReset)
+                  00084e93    00000018     sci.obj (.text:SCI_performSoftwareReset)
+                  00084eab    00000018     Sci.obj (.text:SCI_resetChannels)
+                  00084ec3    00000018     Sci.obj (.text:SCI_resetRxFIFO)
+                  00084edb    00000018     Sci.obj (.text:SCI_resetTxFIFO)
+                  00084ef3    00000018     Spi.obj (.text:SPI_enableFIFO)
+                  00084f0b    00000018     Spi.obj (.text:SPI_resetRxFIFO)
+                  00084f23    00000018     Spi.obj (.text:SPI_resetTxFIFO)
+                  00084f3b    00000018     timers.obj (.text:prvGetNextExpireTime)
+                  00084f53    00000018     timers.obj (.text:prvSampleTimeNow)
+                  00084f6b    00000018     rts2800_fpu32_eabi.lib : ll_aox28.asm.obj (.text)
+                  00084f83    00000018     list.obj (.text:vListInitialise)
+                  00084f9b    00000017     Adc.obj (.text:ADC_clearInterruptStatus)
+                  00084fb2    00000017     CpuTimer.obj (.text:CPUTimer_isBaseValid)
+                  00084fc9    00000017     cputimer.obj (.text:CPUTimer_isBaseValid)
+                  00084fe0    00000017     port.obj (.text:CPUTimer_isBaseValid)
+                  00084ff7    00000017     RunTime.obj (.text:CPUTimer_isBaseValid)
+                  0008500e    00000017     CpuTimer.obj (.text:CPUTimer_setPreScaler)
+                  00085025    00000017     port.obj (.text:CPUTimer_setPreScaler)
+                  0008503c    00000017     RunTime.obj (.text:CPUTimer_setPreScaler)
+                  00085053    00000017     mcan.obj (.text:HW_WR_FIELD32_RAW)
+                  0008506a    00000017     mcan.obj (.text:MCAN_getOpMode)
+                  00085081    00000017     pga.obj (.text:PGA_isBaseValid)
+                  00085098    00000017     Sci.obj (.text:SCI_isBaseValid)
+                  000850af    00000017     sci.obj (.text:SCI_isBaseValid)
+                  000850c6    00000017     Adc.obj (.text:SysCtl_enablePeripheral)
+                  000850dd    00000017     device.obj (.text:SysCtl_enablePeripheral)
+                  000850f4    00000017     sysctl.obj (.text:SysCtl_enablePeripheral)
+                  0008510b    00000017     tasks.obj (.text:prvResetNextTaskUnblockTime)
+                  00085122    00000017     rts2800_fpu32_eabi.lib : boot28.asm.obj (.text)
+                  00085139    00000016     Adc.obj (.text:ADC_setInterruptPulseMode)
+                  0008514f    00000016     Adc.obj (.text:ADC_setPrescaler)
+                  00085165    00000016     sysctl.obj (.text:DCC_disableDoneSignal)
+                  0008517b    00000016     interrupt.obj (.text:Interrupt_defaultHandler)
+                  00085191    00000015     CpuTimer.obj (.text:CPUTimer_enableInterrupt)
+                  000851a6    00000015     port.obj (.text:CPUTimer_enableInterrupt)
+                  000851bb    00000015     OS.obj (.text:Cpu_Main_Task1ms)
+                  000851d0    00000015     sysctl.obj (.text:DCC_clearDoneFlag)
+                  000851e5    00000015     sysctl.obj (.text:DCC_clearErrorFlag)
+                  000851fa    00000015     sysctl.obj (.text:DCC_disableErrorSignal)
+                  0008520f    00000015     sysctl.obj (.text:DCC_isBaseValid)
+                  00085224    00000015     Dio.obj (.text:Dio_WriteChannel)
+                  00085239    00000015     device.obj (.text:GPIO_unlockPortConfig)
+                  0008524e    00000015     mcan.obj (.text:MCAN_clearIntrStatus)
+                  00085263    00000015     mcan.obj (.text:MCAN_isBaseValid)
+                  00085278    00000015     Spi.obj (.text:SPI_readDataBlockingFIFO)
+                  0008528d    00000014     CpuTimer.obj (.text:CPUTimer_reloadTimerCounter)
+                  000852a1    00000014     port.obj (.text:CPUTimer_reloadTimerCounter)
+                  000852b5    00000014     RunTime.obj (.text:CPUTimer_reloadTimerCounter)
+                  000852c9    00000014     CpuTimer.obj (.text:CPUTimer_stopTimer)
+                  000852dd    00000014     port.obj (.text:CPUTimer_stopTimer)
+                  000852f1    00000014     RunTime.obj (.text:CPUTimer_stopTimer)
+                  00085305    00000014     sysctl.obj (.text:DCC_disableModule)
+                  00085319    00000014     sysctl.obj (.text:DCC_enableModule)
+                  0008532d    00000014     Pwm.obj (.text:EPWM_setTimeBaseCounterMode)
+                  00085341    00000014     Pwm.obj (.text:EPWM_setTimeBasePeriod)
+                  00085355    00000014     mcan.obj (.text:MCAN_getDataSize)
+                  00085369    00000014     mcan.obj (.text:MCAN_getMsgObjSize)
+                  0008537d    00000014     Sci.obj (.text:SCI_getRxFIFOStatus)
+                  00085391    00000014     Spi.obj (.text:SPI_getRxFIFOStatus)
+                  000853a5    00000014     Spi.obj (.text:SPI_getTxFIFOStatus)
+                  000853b9    00000013     Adc.obj (.text:ADC_enableConverter)
+                  000853cc    00000013     cputimer.obj (.text:CPUTimer_setEmulationMode)
+                  000853df    00000013     Pwm.obj (.text:EPWM_clearEventTriggerInterruptFlag)
+                  000853f2    00000013     Pwm.obj (.text:EPWM_enableInterrupt)
+                  00085405    00000013     IoHwDio.obj (.text:IoHwDio_Write)
+                  00085418    00000013     mcan.obj (.text:MCAN_getIntrStatus)
+                  0008542b    00000013     OS.obj (.text:OS_Init)
+                  0008543e    00000013     Sci.obj (.text:SCI_enableModule)
+                  00085451    00000013     sci.obj (.text:SCI_enableModule)
+                  00085464    00000013     Spi.obj (.text:SPI_isBaseValid)
+                  00085477    00000013     spi.obj (.text:SPI_isBaseValid)
+                  0008548a    00000013     rts2800_fpu32_eabi.lib : memcmp.c.obj (.text)
+                  0008549d    00000012     OS.obj (.text:Cpu_Main_Task10ms)
+                  000854af    00000012     Pwm.obj (.text:EPWM_setTimeBaseCounter)
+                  000854c1    00000012     queue.obj (.text:prvIsQueueEmpty)
+                  000854d3    00000011     CpuTimer.obj (.text:CPUTimer_setPeriod)
+                  000854e4    00000011     port.obj (.text:CPUTimer_setPeriod)
+                  000854f5    00000011     RunTime.obj (.text:CPUTimer_setPeriod)
+                  00085506    00000011     Pwm.obj (.text:EPWM_disablePhaseShiftLoad)
+                  00085517    00000011     Spi.obj (.text:SPI_disableModule)
+                  00085528    00000011     Spi.obj (.text:SPI_enableModule)
+                  00085539    00000011     Nvm.obj (.text:flash_Init)
+                  0008554a    00000011     rts2800_fpu32_eabi.lib : ull_tofsfpu32.asm.obj (.text)
+                  0008555b    00000010     FAPI_F28P55x_EABI_v4.00.00.lib : Utilities.obj (.text:Fapi_regReadback)
+                  0008556b    00000010     flash.obj (.text:Flash_isCtrlBaseValid)
+                  0008557b    00000010     flash.obj (.text:Flash_isECCBaseValid)
+                  0008558b    00000010     Sci.obj (.text:SCI_getRxStatus)
+                  0008559b    00000010     c2000_freertos.obj (.text:vApplicationGetIdleTaskMemory)
+                  000855ab    00000010     c2000_freertos.obj (.text:vApplicationGetTimerTaskMemory)
+                  000855bb    00000010     tasks.obj (.text:vTaskPlaceOnEventList)
+                  000855cb    00000010     port.obj (.text:xPortStartScheduler)
+                  000855db    0000000f     Sci.obj (.text:Interrupt_register)
+                  000855ea    0000000f     Adc.obj (.text:Interrupt_register)
+                  000855f9    0000000f     CpuTimer.obj (.text:Interrupt_register)
+                  00085608    0000000f     port.obj (.text:Interrupt_register)
+                  00085617    0000000f     Can.obj (.text:Interrupt_register)
+                  00085626    0000000f     Pwm.obj (.text:Interrupt_register)
+                  00085635    0000000f     IoHwAna.obj (.text:IoHwAna_Init)
+                  00085644    0000000e     timers.obj (.text:prvTimerTask)
+                  00085652    0000000e     rts2800_fpu32_eabi.lib : fd_sub28.asm.obj (.text)
+                  00085660    0000000d     Can.obj (.text:Can_TxMessageDecode)
+                  0008566d    0000000d     Dem.obj (.text:Dem_PreInit)
+                  0008567a    0000000d     mcan.obj (.text:HW_RD_FIELD32_RAW)
+                  00085687    0000000d     interrupt.obj (.text:Interrupt_disableGlobal)
+                  00085694    0000000d     Can.obj (.text:Interrupt_enableGlobal)
+                  000856a1    0000000d     interrupt.obj (.text:Interrupt_enableGlobal)
+                  000856ae    0000000d     device.obj (.text:SysCtl_setLowSpeedClock)
+                  000856bb    0000000d     port.obj (.text:vPortSetupSWInterrupt)
+                  000856c8    0000000c     OS.obj (.text:Cpu_Main_Task100us)
+                  000856d4    0000000c     rts2800_fpu32_eabi.lib : args_main.c.obj (.text)
+                  000856e0    0000000c     tasks.obj (.text:vTaskInternalSetTimeOutState)
+                  000856ec    0000000c     tasks.obj (.text:xTaskGetTickCount)
+                  000856f8    0000000b     HighSideDriver.obj (.text:HighSideDriver_Access_OLON_Reg)
+                  00085703    0000000b     HighSideDriver.obj (.text:HighSideDriver_Access_Standard_Diag_Reg)
+                  0008570e    0000000b     device.obj (.text:SysCtl_disableWatchdog)
+                  00085719    0000000b     sysctl.obj (.text:SysCtl_isMCDClockFailureDetected)
+                  00085724    0000000a     interrupt.obj (.text:Interrupt_illegalOperationHandler)
+                  0008572e    0000000a     interrupt.obj (.text:Interrupt_nmiHandler)
+                  00085738    0000000a     IoHwDio.obj (.text:IoHwDio_Read)
+                  00085742    0000000a     port.obj (.text:vPortExitCritical)
+                  0008574c    00000009     rts2800_fpu32_eabi.lib : _lock.c.obj (.text)
+                  00085755    00000009     list.obj (.text:vListInitialiseItem)
+                  0008575e    00000008     rts2800_fpu32_eabi.lib : copy_decompress_none.c.obj (.text:decompress:none)
+                  00085766    00000008     f28p55x_codestartbranch.obj (.text)
+                  0008576e    00000008     port.obj (.text:vPortEnterCritical)
+                  00085776    00000007     device.obj (.text:ASysCtl_lockVREG)
+                  0008577d    00000007     Can.obj (.text:Can_McuMessageDecode)
+                  00085784    00000007     RunTime.obj (.text:CpuTimer1_init)
+                  0008578b    00000007     Dio.obj (.text:Dio_ReadChannel)
+                  00085792    00000007     EcuM.obj (.text:EcuM_Init)
+                  00085799    00000007     mcan.obj (.text:HW_RD_REG32_RAW)
+                  000857a0    00000007     mcan.obj (.text:HW_WR_REG32_RAW)
+                  000857a7    00000007     sysctl.obj (.text:SysCtl_resetMCD)
+                  000857ae    00000007     device.obj (.text:__error__)
+                  000857b5    00000007     rts2800_fpu32_eabi.lib : memset.c.obj (.text)
+                  000857bc    00000006     Sci.obj (.text:Interrupt_clearACKGroup)
+                  000857c2    00000006     Adc.obj (.text:Interrupt_clearACKGroup)
+                  000857c8    00000006     CpuTimer.obj (.text:Interrupt_clearACKGroup)
+                  000857ce    00000006     Can.obj (.text:Interrupt_clearACKGroup)
+                  000857d4    00000006     Pwm.obj (.text:Interrupt_clearACKGroup)
+                  000857da    00000006     rts2800_fpu32_eabi.lib : copy_zero_init.c.obj (.text:decompress:ZI)
+                  000857e0    00000005     OS.obj (.text:OS_Start)
+                  000857e5    00000005     tasks.obj (.text:prvIdleTask)
+                  000857ea    00000005     tasks.obj (.text:vTaskMissedYield)
+                  000857ef    00000004     c2000_freertos.obj (.text:vApplicationStackOverflowHook)
+                  000857f3    00000004     tasks.obj (.text:vTaskSuspendAll)
+                  000857f7    00000002     rts2800_fpu32_eabi.lib : pre_init.c.obj (.text)
+                  000857f9    00000001     c2000ware_libraries.obj (.text:C2000Ware_libraries_init)
+                  000857fa    00000001     tasks.obj (.text:prvCheckTasksWaitingTermination)
+                  000857fb    00000001     rts2800_fpu32_eabi.lib : startup.c.obj (.text)
 
 MODULE SUMMARY
 
        Module                        code    ro data   rw data
        ------                        ----    -------   -------
-    .\02_ServiceLayer\SysSrv\EcuM\Source\
-       EcuM.obj                      9       0         0      
+    .\
+       tasks.obj                     1727    26        221    
+       timers.obj                    540     19        126    
+       queue.obj                     608     0         40     
+       port.obj                      440     73        4      
+       heap_4.obj                    305     0         14     
+       portasm.obj                   135     0         0      
+       list.obj                      123     0         0      
     +--+-----------------------------+-------+---------+---------+
-       Total:                        9       0         0      
+       Total:                        3878    118       405    
+                                                              
+    .\02_ServiceLayer\SysSrv\Dem\
+       Dem.obj                       298     0         390    
+       Dem_cfg.obj                   0       64        0      
+    +--+-----------------------------+-------+---------+---------+
+       Total:                        298     64        390    
+                                                              
+    .\02_ServiceLayer\SysSrv\EcuM\Source\
+       EcuM.obj                      7       0         0      
+    +--+-----------------------------+-------+---------+---------+
+       Total:                        7       0         0      
+                                                              
+    .\02_ServiceLayer\SysSrv\Fim\
+       Fim.obj                       117     0         9      
+       Fim_Cfg.obj                   0       33        0      
+    +--+-----------------------------+-------+---------+---------+
+       Total:                        117     33        9      
                                                               
     .\02_ServiceLayer\SysSrv\NVM\
-       Nvm.obj                       267     0         22     
-       Dem.obj                       159     0         17     
-       Dem_cfg.obj                   0       12        0      
+       Nvm.obj                       17      0         0      
     +--+-----------------------------+-------+---------+---------+
-       Total:                        426     12        39     
+       Total:                        17      0         0      
+                                                              
+    .\02_ServiceLayer\SysSrv\Os\OsM\Source\
+       OS.obj                        75      0         4      
+    +--+-----------------------------+-------+---------+---------+
+       Total:                        75      0         4      
                                                               
     .\02_ServiceLayer\SysSrv\Os\StartUp\
-       Cpu_Main.obj                  16      0         0      
+       Cpu_Main.obj                  68      56        0      
     +--+-----------------------------+-------+---------+---------+
-       Total:                        16      0         0      
-                                                              
-    .\02_ServiceLayer\SysSrv\SchM\Source\
-       SchM.obj                      101     0         8      
-    +--+-----------------------------+-------+---------+---------+
-       Total:                        101     0         8      
+       Total:                        68      56        0      
                                                               
     .\03_HwAbstractionLayer\IoHwAb\IoHwAna\Source\
-       IoHwAna.obj                   114     0         33     
+       IoHwAna.obj                   15      0         12     
     +--+-----------------------------+-------+---------+---------+
-       Total:                        114     0         33     
+       Total:                        15      0         12     
                                                               
     .\03_HwAbstractionLayer\IoHwAb\IoHwDio\Source\
-       IoHwDio.obj                   286     0         88     
+       IoHwDio.obj                   336     0         98     
     +--+-----------------------------+-------+---------+---------+
-       Total:                        286     0         88     
+       Total:                        336     0         98     
                                                               
     .\04_McuAbstractionLayer\ComDrv\Can\Source\
-       Can.obj                       684     106       490    
+       Can.obj                       1170    228       740    
     +--+-----------------------------+-------+---------+---------+
-       Total:                        684     106       490    
+       Total:                        1170    228       740    
                                                               
     .\04_McuAbstractionLayer\ComDrv\Can_Decode\Source\
-       CAN_Decode_tx.obj             1295    20        0      
+       CAN_Encode_tx.obj             2347    44        0      
+       CAN_Decode_rx.obj             333     0         0      
     +--+-----------------------------+-------+---------+---------+
-       Total:                        1295    20        0      
+       Total:                        2680    44        0      
                                                               
     .\04_McuAbstractionLayer\ComDrv\SCI\Source\
-       Sci.obj                       478     62        11     
+       Sci.obj                       459     68        11     
     +--+-----------------------------+-------+---------+---------+
-       Total:                        478     62        11     
+       Total:                        459     68        11     
                                                               
-    .\04_McuAbstractionLayer\ComDrv\SPi\Source\
-       Spi.obj                       528     62        5      
+    .\04_McuAbstractionLayer\ComDrv\Spi\Source\
+       Spi.obj                       427     138       2      
     +--+-----------------------------+-------+---------+---------+
-       Total:                        528     62        5      
+       Total:                        427     138       2      
                                                               
     .\04_McuAbstractionLayer\IoDrv\Adc\Source\
-       Adc.obj                       909     167       19     
+       Adc.obj                       831     182       20     
     +--+-----------------------------+-------+---------+---------+
-       Total:                        909     167       19     
+       Total:                        831     182       20     
                                                               
     .\04_McuAbstractionLayer\IoDrv\Dio\Source\
-       Dio.obj                       146     63        0      
+       Dio.obj                       146     69        0      
     +--+-----------------------------+-------+---------+---------+
-       Total:                        146     63        0      
+       Total:                        146     69        0      
                                                               
     .\04_McuAbstractionLayer\IoDrv\Port\Source\
-       Port.obj                      170     415       0      
+       Port.obj                      218     501       0      
     +--+-----------------------------+-------+---------+---------+
-       Total:                        170     415       0      
+       Total:                        218     501       0      
                                                               
     .\05_ComplexDrivers\CpuTimer1\Source\
-       RunTime.obj                   165     67        0      
+       RunTime.obj                   165     73        0      
     +--+-----------------------------+-------+---------+---------+
-       Total:                        165     67        0      
+       Total:                        165     73        0      
                                                               
     .\05_ComplexDrivers\CpuTimer\Source\
-       CpuTimer.obj                  345     67        5      
+       CpuTimer.obj                  337     73        5      
     +--+-----------------------------+-------+---------+---------+
-       Total:                        345     67        5      
+       Total:                        337     73        5      
+                                                              
+    .\05_ComplexDrivers\HighSide\Source\
+       HighSideDriver.obj            301     0         12     
+    +--+-----------------------------+-------+---------+---------+
+       Total:                        301     0         12     
                                                               
     .\05_ComplexDrivers\PWM\Source\
-       Pwm.obj                       1538    127       8      
+       Pwm.obj                       1024    139       8      
     +--+-----------------------------+-------+---------+---------+
-       Total:                        1538    127       8      
+       Total:                        1024    139       8      
                                                               
     .\06_UtilityLibrary\Library\device\
-       device.obj                    523     111       0      
+       device.obj                    523     117       0      
        f28p55x_codestartbranch.obj   10      0         0      
     +--+-----------------------------+-------+---------+---------+
-       Total:                        533     111       0      
+       Total:                        533     117       0      
                                                               
     .\06_UtilityLibrary\Library\device\driverlib\
        mcan.obj                      2299    53        48     
@@ -521,27 +643,25 @@ MODULE SUMMARY
        gpio.obj                      520     107       0      
        flash.obj                     436     108       0      
        sci.obj                       289     104       0      
-       spi.obj                       212     104       0      
+       spi.obj                       111     104       0      
        interrupt.obj                 214     0         0      
        pga.obj                       156     52        0      
        adc.obj                       93      104       0      
        cputimer.obj                  42      57        0      
     +--+-----------------------------+-------+---------+---------+
-       Total:                        5606    796       48     
+       Total:                        5505    796       48     
                                                               
     .\syscfg\
+       c2000_freertos.obj            36      0         8824   
        c2000ware_libraries.obj       1       0         0      
     +--+-----------------------------+-------+---------+---------+
-       Total:                        1       0         0      
+       Total:                        37      0         8824   
                                                               
     C:/ti/C2000Ware_26_01_00_00/libraries/flash_api/f28p55x/lib/FAPI_F28P55x_EABI_v4.00.00.lib
-       Program.obj                   393     0         0      
        Init.obj                      378     0         0      
-       FlashStateMachine.obj         101     0         0      
        Utilities.obj                 96      0         0      
-       Async.obj                     94      0         0      
     +--+-----------------------------+-------+---------+---------+
-       Total:                        1062    0         0      
+       Total:                        474     0         0      
                                                               
     C:\ti\ccs2040\ccs\tools\compiler\ti-cgt-c2000_22.6.3.LTS\lib\rts2800_fpu32_eabi.lib
        fd_add28.asm.obj              156     0         0      
@@ -551,36 +671,44 @@ MODULE SUMMARY
        copy_decompress_lzss.c.obj    46      0         0      
        autoinit.c.obj                43      0         0      
        fd_cmp28.asm.obj              42      0         0      
-       fd_tol28.asm.obj              31      0         0      
+       fd_toll28.asm.obj             31      0         0      
+       ll_cmp28.asm.obj              30      0         0      
+       i_tofd28.asm.obj              29      0         0      
        memcpy.c.obj                  29      0         0      
+       fs_tofdfpu32.asm.obj          28      0         0      
+       ll_aox28.asm.obj              24      0         0      
        boot28.asm.obj                23      0         0      
-       u_tofd28.asm.obj              23      0         0      
+       memcmp.c.obj                  19      0         0      
+       ull_tofsfpu32.asm.obj         17      0         0      
        fd_sub28.asm.obj              14      0         0      
        _lock.c.obj                   9       0         4      
-       copy_zero_init.c.obj          13      0         0      
        args_main.c.obj               12      0         0      
        copy_decompress_none.c.obj    8       0         0      
+       memset.c.obj                  7       0         0      
+       copy_zero_init.c.obj          6       0         0      
        pre_init.c.obj                2       0         0      
        startup.c.obj                 1       0         0      
     +--+-----------------------------+-------+---------+---------+
-       Total:                        768     0         10     
+       Total:                        892     0         10     
                                                               
        Stack:                        0       0         512    
-       Linker Generated:             0       144       0      
+       Linker Generated:             0       134       0      
     +--+-----------------------------+-------+---------+---------+
-       Grand Total:                  15180   2219      1276   
+       Grand Total:                  20010   2833      11110  
 
 
 LINKER GENERATED COPY TABLES
 
-__TI_cinit_table @ 000842c0 records: 2, size/record: 4, table size: 8
-	.data: load addr=00084238, load size=0000007e bytes, run addr=0000aa24, run size=000000d8 bytes, compression=lzss
-	.bss: load addr=000842bc, load size=00000004 bytes, run addr=0000a800, run size=00000224 bytes, compression=zero_init
+__TI_cinit_table @ 00085876 records: 4, size/record: 4, table size: 16
+	.data: load addr=00085800, load size=00000064 bytes, run addr=0000ae94, run size=000000e2 bytes, compression=lzss
+	.bss: load addr=0008586a, load size=00000004 bytes, run addr=0000a800, run size=00000694 bytes, compression=zero_init
+	.freertosHeap: load addr=0008586e, load size=00000004 bytes, run addr=0000c000, run size=00002000 bytes, compression=zero_init
+	.freertosStaticStack: load addr=00085872, load size=00000004 bytes, run addr=00000128, run size=00000200 bytes, compression=zero_init
 
 
 LINKER GENERATED HANDLER TABLE
 
-__TI_handler_table @ 000842b6 records: 3, size/record: 2, table size: 6
+__TI_handler_table @ 00085864 records: 3, size/record: 2, table size: 6
 	index: 0, handler: __TI_zero_init
 	index: 1, handler: __TI_decompress_lzss
 	index: 2, handler: __TI_decompress_none
@@ -590,658 +718,813 @@ GLOBAL DATA SYMBOLS: SORTED BY DATA PAGE
 
 address     data page           name
 --------    ----------------    ----
+00000128       4 (00000100)     idleTaskStack
+
+00000228       8 (00000200)     timerTaskStack
+
 00000400      10 (00000400)     __stack
 
-0000a800     2a0 (0000a800)     rxMsg
+0000a800     2a0 (0000a800)     DemEventMemory
 
-0000a8a8     2a2 (0000a880)     txMsg
+0000a980     2a6 (0000a980)     Can_TxMsg_U
 
-0000a94c     2a5 (0000a940)     flashBuffer
-0000a95c     2a5 (0000a940)     Dem_EventMemory
-0000a976     2a5 (0000a940)     AdcAResult_U16
-0000a97e     2a5 (0000a940)     AdcBResult_U16
+0000aa76     2a9 (0000aa40)     Can_RxMsgA_U
 
-0000a980     2a6 (0000a980)     newData
-0000a984     2a6 (0000a980)     Vcu_msg2_s
-0000a988     2a6 (0000a980)     McuMessage_s
-0000a98f     2a6 (0000a980)     Vcu_msg1_s
-0000a996     2a6 (0000a980)     BmsMessage_s
-0000a9a0     2a6 (0000a980)     RxFS
+0000ab1e     2ac (0000ab00)     Can_RxMsgB_U
 
-0000a9c0     2a7 (0000a9c0)     rxMsg1
+0000ac66     2b1 (0000ac40)     IoHwAna_Value_U16
+0000ac73     2b1 (0000ac40)     Standard_Diag_Reg
+0000ac75     2b1 (0000ac40)     OLON_Reg
+0000ac76     2b1 (0000ac40)     OLOFF_Reg
+0000ac77     2b1 (0000ac40)     channelType
+0000ac78     2b1 (0000ac40)     on_off
+0000ac79     2b1 (0000ac40)     flag
+0000ac7a     2b1 (0000ac40)     flag2
+0000ac7b     2b1 (0000ac40)     cpuTimer0IntCount
+0000ac7c     2b1 (0000ac40)     data
+0000ac7e     2b1 (0000ac40)     j
 
-0000aa14     2a8 (0000aa00)     status
-0000aa15     2a8 (0000aa00)     NvM_WriteRequest
-0000aa16     2a8 (0000aa00)     i
-0000aa18     2a8 (0000aa00)     gFlashStatus
-0000aa1a     2a8 (0000aa00)     data
-0000aa1c     2a8 (0000aa00)     j
-0000aa1e     2a8 (0000aa00)     adcValue
-0000aa1f     2a8 (0000aa00)     adcValue1
-0000aa20     2a8 (0000aa00)     flag3
-0000aa21     2a8 (0000aa00)     flag4
-0000aa22     2a8 (0000aa00)     cpuTimer0IntCount
-0000aa23     2a8 (0000aa00)     AdcCResult_U16
-0000aa24     2a8 (0000aa00)     ChaIndexSensorsConfig
-0000aa3a     2a8 (0000aa00)     ms1
-0000aa3c     2a8 (0000aa00)     dutyCycle1
-0000aa3e     2a8 (0000aa00)     flagx
+0000ac80     2b2 (0000ac80)     Can_Flag_U16
+0000ac81     2b2 (0000ac80)     interrupt_canB
+0000ac82     2b2 (0000ac80)     Can_Error_S32
+0000ac84     2b2 (0000ac80)     Can_LoopCnt_S32
+0000ac86     2b2 (0000ac80)     Can_Flagtx_U32
+0000ac88     2b2 (0000ac80)     Can_IntrStatusA_U32
+0000ac8a     2b2 (0000ac80)     Can_IntrStatusB_U32
+0000ac8c     2b2 (0000ac80)     CanA_NewData_U
+0000ac90     2b2 (0000ac80)     CanB_NewData_U
+0000ac94     2b2 (0000ac80)     Vcu_msg2_s
+0000ac9a     2b2 (0000ac80)     BmsMessage_s
+0000aca4     2b2 (0000ac80)     McuMessage_s
+0000acae     2b2 (0000ac80)     Vcu_msg1_s
 
-0000aa40     2a9 (0000aa40)     IoHwDio_DIG_RES1_DIN_U8
-0000aa41     2a9 (0000aa40)     IoHwDio_DIG_BRP1_DIN_U8
-0000aa42     2a9 (0000aa40)     IoHwDio_DIG_IND_L_DIN_U8
-0000aa43     2a9 (0000aa40)     IoHwDio_DIG_IND_R_DIN_U8
-0000aa44     2a9 (0000aa40)     IoHwDio_DIG_HIBS_DIN_U8
-0000aa45     2a9 (0000aa40)     IoHwDio_DIG_CHAR_WAK_DIN_U8
-0000aa46     2a9 (0000aa40)     IoHwDio_DIG_BRP2_DIN_U8
-0000aa47     2a9 (0000aa40)     IoHwDio_DIG_PARS_DIN_U8
-0000aa48     2a9 (0000aa40)     IoHwDio_DIG_DRV_SS_DIN_U8
-0000aa49     2a9 (0000aa40)     IoHwDio_DIG_REVS_DIN_U8
-0000aa4a     2a9 (0000aa40)     IoHwDio_DIG_HAZS_DIN_U8
-0000aa4b     2a9 (0000aa40)     IoHwDio_DIG_TRS_DIN_U8
-0000aa4c     2a9 (0000aa40)     IoHwDio_DIG_HHREQ_DIN_U8
-0000aa4d     2a9 (0000aa40)     IoHwDio_DIG_PWM_CCS_CP_DIN_U8
-0000aa4e     2a9 (0000aa40)     IoHwDio_DIG_PAN_SW_DIN_U8
-0000aa4f     2a9 (0000aa40)     IoHwDio_DIG_CRS_SS_DIN_U8
-0000aa50     2a9 (0000aa40)     IoHwDio_DIG_DPRF_DIN_U8
-0000aa51     2a9 (0000aa40)     IoHwDio_DIG_KILLS_DIN_U8
-0000aa52     2a9 (0000aa40)     IoHwDio_HS1_IN1_DOUT_U8
-0000aa53     2a9 (0000aa40)     IoHwDio_HS1_IN2_DOUT_U8
-0000aa54     2a9 (0000aa40)     IoHwDio_HS2_EN1_2_DOUT_U8
-0000aa55     2a9 (0000aa40)     IoHwDio_HS2_EN3_DOUT_U8
-0000aa56     2a9 (0000aa40)     IoHwDio_HS2_EN4_DOUT_U8
-0000aa57     2a9 (0000aa40)     IoHwDio_HS2_SEL0_DOUT_U8
-0000aa58     2a9 (0000aa40)     IoHwDio_HS2_SEL1_DOUT_U8
-0000aa59     2a9 (0000aa40)     IoHwDio_HS3_IN1_DOUT_U8
-0000aa5a     2a9 (0000aa40)     IoHwDio_HS3_IN2_DOUT_U8
-0000aa5b     2a9 (0000aa40)     IoHwDio_HS3_IN3_DOUT_U8
-0000aa5c     2a9 (0000aa40)     IoHwDio_HS3_IN4_DOUT_U8
-0000aa5d     2a9 (0000aa40)     IoHwDio_HS3_SEL_DOUT_U8
-0000aa5e     2a9 (0000aa40)     IoHwDio_HS3_SEH_DOUT_U8
-0000aa5f     2a9 (0000aa40)     IoHwDio_HS4_IN0_DOUT_U8
-0000aa60     2a9 (0000aa40)     IoHwDio_HS4_IN1_DOUT_U8
-0000aa61     2a9 (0000aa40)     IoHwDio_SPI_HS4_CS_DOUT_U8
-0000aa62     2a9 (0000aa40)     IoHwDio_SPI_CLK_DOUT_U8
-0000aa63     2a9 (0000aa40)     IoHwDio_SPI_MOSI_DOUT_U8
-0000aa64     2a9 (0000aa40)     IoHwDio_SPI_MISO_DOUT_U8
-0000aa65     2a9 (0000aa40)     IoHwDio_LS1_EN1_DOUT_U8
-0000aa66     2a9 (0000aa40)     IoHwDio_LS1_EN2_DOUT_U8
-0000aa67     2a9 (0000aa40)     IoHwDio_LS1_EN3_DOUT_U8
-0000aa68     2a9 (0000aa40)     IoHwDio_LS1_EN4_DOUT_U8
-0000aa69     2a9 (0000aa40)     IoHwDio_LS1_EN5_DOUT_U8
-0000aa6a     2a9 (0000aa40)     IoHwDio_LS1_EN6_DOUT_U8
-0000aa6b     2a9 (0000aa40)     IoHwDio_LS1_EN7_DOUT_U8
-0000aa6c     2a9 (0000aa40)     IoHwDio_ChaMappingConfig
+0000acc0     2b3 (0000acc0)     Can_RxFS_U
 
-0000aac8     2ab (0000aac0)     flag
-0000aaca     2ab (0000aac0)     error
-0000aacc     2ab (0000aac0)     loopCnt
-0000aace     2ab (0000aac0)     flagtx
-0000aad0     2ab (0000aac0)     intrStatus
-0000aad2     2ab (0000aac0)     Adc_Status
-0000aad3     2ab (0000aac0)     AdcACounter_U16
-0000aad4     2ab (0000aac0)     AdcCCounter_U16
-0000aad5     2ab (0000aac0)     AdcDcounter_U16
-0000aad6     2ab (0000aac0)     AdcEcounter_U16
-0000aad8     2ab (0000aac0)     Adc_Config_s
-0000aada     2ab (0000aac0)     Cmpa
-0000aadc     2ab (0000aac0)     dutyCycle
-0000aade     2ab (0000aac0)     counterrrr
-0000aae0     2ab (0000aac0)     k
-0000aae2     2ab (0000aac0)     __TI_enable_exit_profile_output
-0000aae4     2ab (0000aac0)     __TI_cleanup_ptr
-0000aae6     2ab (0000aac0)     __TI_dtors_ptr
-0000aae8     2ab (0000aac0)     rxa
-0000aae9     2ab (0000aac0)     rxb
-0000aaea     2ab (0000aac0)     txa
-0000aaeb     2ab (0000aac0)     txb
-0000aaec     2ab (0000aac0)     tx_isr
-0000aaed     2ab (0000aac0)     rxData
-0000aaf2     2ab (0000aac0)     MsFlag
-0000aaf4     2ab (0000aac0)     counter
-0000aaf6     2ab (0000aac0)     count
-0000aaf7     2ab (0000aac0)     rxIndex
-0000aaf8     2ab (0000aac0)     _lock
-0000aafa     2ab (0000aac0)     _unlock
+0000ad1e     2b4 (0000ad00)     AdcAResult_U16
+0000ad2e     2b4 (0000ad00)     Osms1
+0000ad30     2b4 (0000ad00)     ms2
+0000ad36     2b4 (0000ad00)     AdcBResult_U16
+0000ad39     2b4 (0000ad00)     adcValue
+0000ad3a     2b4 (0000ad00)     adcValue1
+0000ad3d     2b4 (0000ad00)     AdcCResult_U16
 
-00080824    2020 (00080800)     Dem_EventConfig
+0000ad40     2b5 (0000ad40)     idleTaskTCBBuffer
+
+0000ad80     2b6 (0000ad80)     timerTaskTCBBuffer
+
+0000ae6c     2b9 (0000ae40)     xQueueRegistry
+
+0000ae94     2ba (0000ae80)     IoHwDio_ChaMappingConfig
+
+0000aec0     2bb (0000aec0)     IoHwDio_DIG_RES1_DIN_U8
+0000aec1     2bb (0000aec0)     IoHwDio_DIG_BRP1_DIN_U8
+0000aec2     2bb (0000aec0)     IoHwDio_DIG_IND_L_DIN_U8
+0000aec3     2bb (0000aec0)     IoHwDio_DIG_IND_R_DIN_U8
+0000aec4     2bb (0000aec0)     IoHwDio_DIG_HIBS_DIN_U8
+0000aec5     2bb (0000aec0)     IoHwDio_DIG_CHAR_WAK_DIN_U8
+0000aec6     2bb (0000aec0)     IoHwDio_DIG_BRP2_DIN_U8
+0000aec7     2bb (0000aec0)     IoHwDio_DIG_PARS_DIN_U8
+0000aec8     2bb (0000aec0)     IoHwDio_DIG_DRV_SS_DIN_U8
+0000aec9     2bb (0000aec0)     IoHwDio_DIG_REVS_DIN_U8
+0000aeca     2bb (0000aec0)     IoHwDio_DIG_HAZS_DIN_U8
+0000aecb     2bb (0000aec0)     IoHwDio_DIG_TRS_DIN_U8
+0000aecc     2bb (0000aec0)     IoHwDio_DIG_HHREQ_DIN_U8
+0000aecd     2bb (0000aec0)     IoHwDio_DIG_PWM_CCS_CP_DIN_U8
+0000aece     2bb (0000aec0)     IoHwDio_DIG_PAN_SW_DIN_U8
+0000aecf     2bb (0000aec0)     IoHwDio_DIG_CRS_SS_DIN_U8
+0000aed0     2bb (0000aec0)     IoHwDio_DIG_DPRF_DIN_U8
+0000aed1     2bb (0000aec0)     IoHwDio_DIG_KILLS_DIN_U8
+0000aed2     2bb (0000aec0)     IoHwDio_DIG_PASS_DIN_U8
+0000aed3     2bb (0000aec0)     IoHwDio_DIG_CHAR_S2_SW_DIN_U8
+0000aed4     2bb (0000aec0)     IoHwDio_DIG_FLT_DOUT_U8
+0000aed5     2bb (0000aec0)     IoHwDio_DIG_HBR1_DOUT_U8
+0000aed6     2bb (0000aec0)     IoHwDio_DIG_HBR2_DOUT_U8
+0000aed7     2bb (0000aec0)     IoHwDio_DIG_HI_BEAM_DOUT_U8
+0000aed8     2bb (0000aec0)     IoHwDio_DIG_LO_BEAM_DOUT_U8
+0000aed9     2bb (0000aec0)     IoHwDio_DIG_EN_MCU_DCDC_DOUT_U8
+0000aeda     2bb (0000aec0)     IoHwDio_HS2_SEL0_DOUT_U8
+0000aedb     2bb (0000aec0)     IoHwDio_HS2_SEL1_DOUT_U8
+0000aedc     2bb (0000aec0)     IoHwDio_DIG_PAR_L_DOUT_U8
+0000aedd     2bb (0000aec0)     IoHwDio_DIG_BR_L_DOUT_U8
+0000aede     2bb (0000aec0)     IoHwDio_DIG_PRE_RLY_DOUT_U8
+0000aedf     2bb (0000aec0)     IoHwDio_DIG_DIS_RLY_DOUT_U8
+0000aee0     2bb (0000aec0)     IoHwDio_HS3_SEL_DOUT_U8
+0000aee1     2bb (0000aec0)     IoHwDio_HS3_SEH_DOUT_U8
+0000aee2     2bb (0000aec0)     IoHwDio_DIG_LHMS1_DOUT_U8
+0000aee3     2bb (0000aec0)     IoHwDio_DIG_LHMS2_DOUT_U8
+0000aee4     2bb (0000aec0)     IoHwDio_SPI_HS4_CS_DOUT_U8
+0000aee5     2bb (0000aec0)     IoHwDio_SPI_CLK_DOUT_U8
+0000aee6     2bb (0000aec0)     IoHwDio_SPI_MOSI_DOUT_U8
+0000aee7     2bb (0000aec0)     IoHwDio_SPI_MISO_DOUT_U8
+0000aee8     2bb (0000aec0)     IoHwDio_DIG_INS_HI_BEAM_DOUT_U8
+0000aee9     2bb (0000aec0)     IoHwDio_DIG_INS_L_IND_DOUT_U8
+0000aeea     2bb (0000aec0)     IoHwDio_DIG_INS_R_IND_DOUT_U8
+0000aeeb     2bb (0000aec0)     IoHwDio_DIG_MAIN_RLY_DOUT_U8
+0000aeec     2bb (0000aec0)     IoHwDio_DIG_BUZZER_DOUT_U8
+0000aeed     2bb (0000aec0)     IoHwDio_DIG_SEAT_LOCK_DOUT_U8
+0000aeee     2bb (0000aec0)     IoHwDio_DIG_FAN_RLY_DOUT_U8
+0000aeef     2bb (0000aec0)     IoHwDio_DIG_FL_INDL_DOUT_U8
+0000aef0     2bb (0000aec0)     IoHwDio_DIG_FR_INDL_DOUT_U8
+0000aef1     2bb (0000aec0)     IoHwDio_DIG_RL_INDL_DOUT_U8
+0000aef2     2bb (0000aec0)     IoHwDio_DIG_RR_INDL_DOUT_U8
+0000aef3     2bb (0000aec0)     IoHwDio_DIG_LIC_P_DOUT_U8
+0000aef4     2bb (0000aec0)     IoHwDio_DIG_TAIL_L_DOUT_U8
+0000aef5     2bb (0000aec0)     IoHwDio_DIG_BMS1_WAK_DOUT_U8
+0000aef6     2bb (0000aec0)     IoHwDio_DIG_BMS2_WAK_DOUT_U8
+
+0000af2e     2bc (0000af00)     pxCurrentTCB
+
+0000af40     2bd (0000af40)     Adc_Status
+0000af41     2bd (0000af40)     AdcACounter_U16
+0000af42     2bd (0000af40)     AdcCCounter_U16
+0000af43     2bd (0000af40)     AdcDcounter_U16
+0000af44     2bd (0000af40)     AdcEcounter_U16
+0000af46     2bd (0000af40)     Adc_Config_s
+0000af48     2bd (0000af40)     Cmpa
+0000af4a     2bd (0000af40)     dutyCycle
+0000af4c     2bd (0000af40)     counterrrr
+0000af4e     2bd (0000af40)     k
+0000af50     2bd (0000af40)     __TI_enable_exit_profile_output
+0000af52     2bd (0000af40)     __TI_cleanup_ptr
+0000af54     2bd (0000af40)     __TI_dtors_ptr
+0000af5c     2bd (0000af40)     rxData
+0000af62     2bd (0000af40)     MsFlag
+0000af64     2bd (0000af40)     counter
+0000af66     2bd (0000af40)     bYield
+0000af67     2bd (0000af40)     bPreemptive
+0000af68     2bd (0000af40)     ulCriticalNesting
+0000af6a     2bd (0000af40)     DemEventCount
+0000af6e     2bd (0000af40)     count
+0000af6f     2bd (0000af40)     rxIndex
+0000af72     2bd (0000af40)     _lock
+0000af74     2bd (0000af40)     _unlock
+
+0000c000     300 (0000c000)     ucHeap
+
+000803d7    200f (000803c0)     FiM_InhibitionLinkCount
+
+000809b8    2026 (00080980)     Dem_EventConfig
+
+00080b20    202c (00080b00)     FiM_InhibitionConfig
 
 
 GLOBAL SYMBOLS: SORTED ALPHABETICALLY BY Name 
 
-page  address   name                             
-----  -------   ----                             
-0     00082c26  ADC_setVREF                      
-0     0000aad3  AdcACounter_U16                  
-0     0000a976  AdcAResult_U16                   
-0     000826da  AdcA_ISR                         
-0     0000a97e  AdcBResult_U16                   
-0     000827ce  AdcB_ISR                         
-0     0000aad4  AdcCCounter_U16                  
-0     0000aa23  AdcCResult_U16                   
-0     00082b23  AdcC_ISR                         
-0     0000aad5  AdcDcounter_U16                  
-0     0000aad6  AdcEcounter_U16                  
-0     0000aad8  Adc_Config_s                     
-0     00081599  Adc_Init                         
-0     00083378  Adc_StartConversion              
-0     0000aad2  Adc_Status                       
-0     0000a996  BmsMessage_s                     
-0     0008334f  C$$EXIT                          
-0     00084231  C2000Ware_libraries_init         
-0     00083ee7  CPUTimer_setEmulationMode        
-0     0008228e  Can_RxISR                        
-0     0000aa24  ChaIndexSensorsConfig            
-0     00082e0a  Check_ADC_Fault                  
-0     000080d6  ClearFSMStatus                   
-0     0000aada  Cmpa                             
-0     000841cf  CpuTimer1_init                   
-0     00083617  CpuTimer_init                    
-0     00080824  Dem_EventConfig                  
-0     0000a95c  Dem_EventMemory                  
-0     0008305a  Dem_Init                         
-0     00082f1d  Dem_ReportErrorStatus            
-0     00081b93  Device_enableAllPeripherals      
-0     00081c6b  Device_init                      
-0     00083936  Device_initGPIO                  
-0     000841d6  Dio_ReadChannel                  
-0     00083d52  Dio_WriteChannel                 
-0     0008419e  EcuM_Init                        
-0     000838cb  Fapi_CheckLinkPointers           
-0     000840dc  Fapi_checkFsmForReady            
-0     00084223  Fapi_getFsmStatus                
-0     000811da  Fapi_initializeAPI               
-0     0008356a  Fapi_issueAsyncCommand           
-0     00082dd0  Fapi_issueAsyncCommandWithAddress
-0     00083fc4  Fapi_issueFsmCommand             
-0     00081051  Fapi_issueProgrammingCommand     
-0     00083ff7  Fapi_regReadback                 
-0     000841f9  Fapi_setActiveFlashBank          
-0     00083638  Fapi_setupBankSectorEnable       
-0     0000803a  Flash_initModule                 
-0     00081aa8  GPIO_setAnalogMode               
-0     0008308c  GPIO_setDirectionMode            
-0     0008272d  GPIO_setPadConfig                
-0     00082e78  GPIO_setPinConfig                
-0     00082eaf  GPIO_setQualificationMode        
-0     00083cd3  Interrupt_defaultHandler         
-0     00082ee6  Interrupt_enable                 
-0     00084180  Interrupt_illegalOperationHandler
-0     00082d1e  Interrupt_initModule             
-0     0008376e  Interrupt_initVectorTable        
-0     0008418a  Interrupt_nmiHandler             
-0     000840b0  IoHwAna_Init                     
-0     0008245e  IoHwAna_Proc                     
-0     0000aa6c  IoHwDio_ChaMappingConfig         
-0     0000aa41  IoHwDio_DIG_BRP1_DIN_U8          
-0     0000aa46  IoHwDio_DIG_BRP2_DIN_U8          
-0     0000aa45  IoHwDio_DIG_CHAR_WAK_DIN_U8      
-0     0000aa4f  IoHwDio_DIG_CRS_SS_DIN_U8        
-0     0000aa50  IoHwDio_DIG_DPRF_DIN_U8          
-0     0000aa48  IoHwDio_DIG_DRV_SS_DIN_U8        
-0     0000aa4a  IoHwDio_DIG_HAZS_DIN_U8          
-0     0000aa4c  IoHwDio_DIG_HHREQ_DIN_U8         
-0     0000aa44  IoHwDio_DIG_HIBS_DIN_U8          
-0     0000aa42  IoHwDio_DIG_IND_L_DIN_U8         
-0     0000aa43  IoHwDio_DIG_IND_R_DIN_U8         
-0     0000aa51  IoHwDio_DIG_KILLS_DIN_U8         
-0     0000aa4e  IoHwDio_DIG_PAN_SW_DIN_U8        
-0     0000aa47  IoHwDio_DIG_PARS_DIN_U8          
-0     0000aa4d  IoHwDio_DIG_PWM_CCS_CP_DIN_U8    
-0     0000aa40  IoHwDio_DIG_RES1_DIN_U8          
-0     0000aa49  IoHwDio_DIG_REVS_DIN_U8          
-0     0000aa4b  IoHwDio_DIG_TRS_DIN_U8           
-0     0000aa52  IoHwDio_HS1_IN1_DOUT_U8          
-0     0000aa53  IoHwDio_HS1_IN2_DOUT_U8          
-0     0000aa54  IoHwDio_HS2_EN1_2_DOUT_U8        
-0     0000aa55  IoHwDio_HS2_EN3_DOUT_U8          
-0     0000aa56  IoHwDio_HS2_EN4_DOUT_U8          
-0     0000aa57  IoHwDio_HS2_SEL0_DOUT_U8         
-0     0000aa58  IoHwDio_HS2_SEL1_DOUT_U8         
-0     0000aa59  IoHwDio_HS3_IN1_DOUT_U8          
-0     0000aa5a  IoHwDio_HS3_IN2_DOUT_U8          
-0     0000aa5b  IoHwDio_HS3_IN3_DOUT_U8          
-0     0000aa5c  IoHwDio_HS3_IN4_DOUT_U8          
-0     0000aa5e  IoHwDio_HS3_SEH_DOUT_U8          
-0     0000aa5d  IoHwDio_HS3_SEL_DOUT_U8          
-0     0000aa5f  IoHwDio_HS4_IN0_DOUT_U8          
-0     0000aa60  IoHwDio_HS4_IN1_DOUT_U8          
-0     0000aa65  IoHwDio_LS1_EN1_DOUT_U8          
-0     0000aa66  IoHwDio_LS1_EN2_DOUT_U8          
-0     0000aa67  IoHwDio_LS1_EN3_DOUT_U8          
-0     0000aa68  IoHwDio_LS1_EN4_DOUT_U8          
-0     0000aa69  IoHwDio_LS1_EN5_DOUT_U8          
-0     0000aa6a  IoHwDio_LS1_EN6_DOUT_U8          
-0     0000aa6b  IoHwDio_LS1_EN7_DOUT_U8          
-0     000816ac  IoHwDio_Proc                     
-0     00084194  IoHwDio_Read                     
-0     0000aa62  IoHwDio_SPI_CLK_DOUT_U8          
-0     0000aa61  IoHwDio_SPI_HS4_CS_DOUT_U8       
-0     0000aa64  IoHwDio_SPI_MISO_DOUT_U8         
-0     0000aa63  IoHwDio_SPI_MOSI_DOUT_U8         
-0     0008412a  IoHwDio_Write                    
-0     0008277f  MCAN_addStdMsgIDFilter           
-0     00083950  MCAN_clearInterrupt              
-0     00083d7c  MCAN_clearIntrStatus             
-0     000836b7  MCAN_clearNewDataStatus          
-0     00082ff4  MCAN_enableIntr                  
-0     000832fd  MCAN_enableIntrLine              
-0     00083f20  MCAN_getIntrStatus               
-0     00083e84  MCAN_getMsgObjSize               
-0     0008381f  MCAN_getNewDataStatus            
-0     00083bab  MCAN_getOpMode                   
-0     000819b8  MCAN_init                        
-0     000836d6  MCAN_isMemInitDone               
-0     00080e8f  MCAN_msgRAMConfig                
-0     00081fc9  MCAN_readMsgRam                  
-0     00083027  MCAN_selectIntrLine              
-0     00081d32  MCAN_setBitTime                  
-0     0008399e  MCAN_setOpMode                   
-0     00083252  MCAN_txBufAddReq                 
-0     000825d7  MCAN_writeMsgRam                 
-0     0000a988  McuMessage_s                     
-0     0000aaf2  MsFlag                           
-0     00008000  NvM_WriteBlock                   
-0     0000aa15  NvM_WriteRequest                 
-0     00082b65  PGA_setOffsetTrimNMOS            
-0     00082a58  PGA_setOffsetTrimPMOS            
-0     00084137  PWM_GlobalInit                   
-0     0008262e  Port_Init                        
-0     00081f2f  Pwm_Init                         
-0     00082061  Pwm_Init2                        
-0     0008097b  RamfuncsLoadEnd                  
-abs   0000014b  RamfuncsLoadSize                 
-0     00080830  RamfuncsLoadStart                
-0     0000814b  RamfuncsRunEnd                   
-abs   0000014b  RamfuncsRunSize                  
-0     00008000  RamfuncsRunStart                 
-0     00084227  ResetTimerFlag                   
-0     0000a9a0  RxFS                             
-0     00082a13  SCI_clearInterruptStatus         
-0     00082a9c  SCI_enableInterrupt              
-0     00082ca2  SCI_setConfig                    
-0     00082f53  SPI_clearInterruptStatus         
-0     000830ec  SPI_enableInterrupt              
-0     0008257b  SPI_setConfig                    
-0     000837aa  SchM_Start                       
-0     00082867  Spi_Config                       
-0     00008147  SysCtl_delay                     
-0     000823f9  SysCtl_getClock                  
-0     0008396a  SysCtl_getLowSpeedClock          
-0     000818ba  SysCtl_isPLLValid                
-0     000828f9  SysCtl_selectOscSource           
-0     000829cd  SysCtl_selectXTAL                
-0     000834fd  SysCtl_selectXTALSingleEnded     
-0     00081354  SysCtl_setClock                  
-0     000841b0  TransmitA                        
-0     000824c1  Uart_Init                        
-0     0008251e  Uart_RxISR                       
-0     0000a98f  Vcu_msg1_s                       
-0     0000a984  Vcu_msg2_s                       
-0     000834d7  Write_32                         
-0     000832a9  Write_32bp                       
-0     000842c0  __TI_CINIT_Base                  
-0     000842c8  __TI_CINIT_Limit                 
-0     000842c8  __TI_CINIT_Warm                  
-0     000842b6  __TI_Handler_Table_Base          
-0     000842bc  __TI_Handler_Table_Limit         
-0     00000600  __TI_STACK_END                   
-abs   00000200  __TI_STACK_SIZE                  
-0     0008327e  __TI_auto_init_nobinit_nopinit   
-0     0000aae4  __TI_cleanup_ptr                 
-0     0008311b  __TI_decompress_lzss             
-0     000841b8  __TI_decompress_none             
-0     0000aae6  __TI_dtors_ptr                   
-0     0000aae2  __TI_enable_exit_profile_output  
-abs   ffffffff  __TI_pprof_out_hndl              
-abs   ffffffff  __TI_prof_data_size              
-abs   ffffffff  __TI_prof_data_start             
-0     00084151  __TI_zero_init_nomemset          
-0     00081e93  __c28xabi_addd                   
-0     000832d3  __c28xabi_cmpd                   
-0     000820f2  __c28xabi_divd                   
-0     00082206  __c28xabi_divf                   
-0     000836f5  __c28xabi_dtol                   
-0     000840ce  __c28xabi_subd                   
-0     00083c7a  __c28xabi_utod                   
-n/a   UNDEFED   __c_args__                       
-0     000841f2  __error__                        
-0     00000400  __stack                          
-0     0008415e  _args_main                       
-0     00083c63  _c_int00                         
-0     0000aaf8  _lock                            
-0     000841af  _nop                             
-0     000841ab  _register_lock                   
-0     000841a7  _register_unlock                 
-0     00084233  _system_post_cinit               
-0     0008422f  _system_pre_init                 
-0     0000aafa  _unlock                          
-0     0008334f  abort                            
-0     0000aa1e  adcValue                         
-0     0000aa1f  adcValue1                        
-0     0008217d  can_Frame                        
-0     00081deb  can_Init                         
-0     000828b0  can_Transmit                     
-0     00080000  code_start                       
-0     00082f89  configCPUTimer                   
-0     0000aaf6  count                            
-0     0000aaf4  counter                          
-0     0000aade  counterrrr                       
-0     00082fbf  cpuTimer0ISR                     
-0     0000aa22  cpuTimer0IntCount                
-0     0000aa1a  data                             
-0     0000aadc  dutyCycle                        
-0     0000aa3c  dutyCycle1                       
-0     00080980  encode_VCU_Message1              
-0     00080c7e  encode_VCU_Message2              
-0     00082ae0  epwm2ISR                         
-0     00008070  eraseSector0                     
-0     0000aaca  error                            
-0     00083351  exit                             
-0     0000aac8  flag                             
-0     0000aa20  flag3                            
-0     0000aa21  flag4                            
-0     0000aace  flagtx                           
-0     0000aa3e  flagx                            
-0     0000a94c  flashBuffer                      
-0     00083fe6  flash_Init                       
-0     0000aa18  gFlashStatus                     
-0     0008422b  getTimerFlag                     
-0     0000aa16  i                                
-0     00083984  initCPUTimers                    
-0     00083859  initCpuTimer1FreeRun             
-0     0000aad0  intrStatus                       
-0     0000aa1c  j                                
-0     0000aae0  k                                
-0     0000aacc  loopCnt                          
-0     00084037  main                             
-0     00083876  memcpy                           
-0     0000aa3a  ms1                              
-0     0000a980  newData                          
-0     0000aaed  rxData                           
-0     0000aaf7  rxIndex                          
-0     0000a800  rxMsg                            
-0     0000a9c0  rxMsg1                           
-0     0000aae8  rxa                              
-0     0000aae9  rxb                              
-0     00083464  setdutycycle                     
-0     00082ce0  spiARxISR                        
-0     00082940  spiATxISR                        
-0     00083149  spi_Init                         
-0     000838e7  spi_InitB                        
-0     0000aa14  status                           
-0     0000a8a8  txMsg                            
-0     0000aaec  tx_isr                           
-0     0000aaea  txa                              
-0     0000aaeb  txb                              
+page  address   name                                   
+----  -------   ----                                   
+0     00083d9e  ADC_setVREF                            
+0     0000af41  AdcACounter_U16                        
+0     0000ad1e  AdcAResult_U16                         
+0     000836f6  AdcA_ISR                               
+0     0000ad36  AdcBResult_U16                         
+0     0008383a  AdcB_ISR                               
+0     0000af42  AdcCCounter_U16                        
+0     0000ad3d  AdcCResult_U16                         
+0     00083c5b  AdcC_ISR                               
+0     0000af43  AdcDcounter_U16                        
+0     0000af44  AdcEcounter_U16                        
+0     0000af46  Adc_Config_s                           
+0     00081eee  Adc_Init                               
+0     0000af40  Adc_Status                             
+0     0000ac9a  BmsMessage_s                           
+0     000846b3  C$$EXIT                                
+0     000857f9  C2000Ware_libraries_init               
+0     000853cc  CPUTimer_setEmulationMode              
+0     0000ac8c  CanA_NewData_U                         
+0     000830b8  CanA_RxISR                             
+0     0000ac90  CanB_NewData_U                         
+0     00082f23  CanB_RxISR                             
+0     0000ac82  Can_Error_S32                          
+0     0000ac80  Can_Flag_U16                           
+0     0000ac86  Can_Flagtx_U32                         
+0     0000ac88  Can_IntrStatusA_U32                    
+0     0000ac8a  Can_IntrStatusB_U32                    
+0     0000ac84  Can_LoopCnt_S32                        
+0     0008577d  Can_McuMessageDecode                   
+0     0000acc0  Can_RxFS_U                             
+0     0000aa76  Can_RxMsgA_U                           
+0     0000ab1e  Can_RxMsgB_U                           
+0     00085660  Can_TxMessageDecode                    
+0     0000a980  Can_TxMsg_U                            
+0     0000af48  Cmpa                                   
+0     00085784  CpuTimer1_init                         
+0     0008497b  CpuTimer_init                          
+0     000856c8  Cpu_Main_Task100us                     
+0     0008549d  Cpu_Main_Task10ms                      
+0     000851bb  Cpu_Main_Task1ms                       
+0     0000af6a  DemEventCount                          
+0     0000a800  DemEventMemory                         
+0     000809b8  Dem_EventConfig                        
+0     000842ad  Dem_GetEventStatus                     
+0     000835eb  Dem_Init                               
+0     0008566d  Dem_PreInit                            
+0     000824c2  Device_enableAllPeripherals            
+0     0008266a  Device_init                            
+0     00084d4b  Device_initGPIO                        
+0     0008578b  Dio_ReadChannel                        
+0     00085224  Dio_WriteChannel                       
+0     00085792  EcuM_Init                              
+0     0008165d  Fapi_initializeAPI                     
+0     0008555b  Fapi_regReadback                       
+0     00083f4a  FiM_DemTriggerOnEventStatus            
+0     00080b20  FiM_InhibitionConfig                   
+0     000803d7  FiM_InhibitionLinkCount                
+0     00083fbf  FiM_Init                               
+0     00008000  Flash_initModule                       
+0     000823d7  GPIO_setAnalogMode                     
+0     000842de  GPIO_setDirectionMode                  
+0     00083749  GPIO_setPadConfig                      
+0     00084033  GPIO_setPinConfig                      
+0     0008406a  GPIO_setQualificationMode              
+0     000856f8  HighSideDriver_Access_OLON_Reg         
+0     00085703  HighSideDriver_Access_Standard_Diag_Reg
+0     00084a3b  HighSideDriver_Init                    
+0     000838d3  HighSideDriver_Proc_10ms               
+0     000848f1  HighSideDriver_ReceiveData             
+0     00083397  HighSideDriver_Set_Output_Ctrl_Reg     
+0     00084b8a  HighSideDriver_TransmitData            
+0     0008517b  Interrupt_defaultHandler               
+0     000840a1  Interrupt_enable                       
+0     00085724  Interrupt_illegalOperationHandler      
+0     00083e96  Interrupt_initModule                   
+0     00084b30  Interrupt_initVectorTable              
+0     0008572e  Interrupt_nmiHandler                   
+0     00085635  IoHwAna_Init                           
+0     0000ac66  IoHwAna_Value_U16                      
+0     0000ae94  IoHwDio_ChaMappingConfig               
+0     0000aef5  IoHwDio_DIG_BMS1_WAK_DOUT_U8           
+0     0000aef6  IoHwDio_DIG_BMS2_WAK_DOUT_U8           
+0     0000aec1  IoHwDio_DIG_BRP1_DIN_U8                
+0     0000aec6  IoHwDio_DIG_BRP2_DIN_U8                
+0     0000aedd  IoHwDio_DIG_BR_L_DOUT_U8               
+0     0000aeec  IoHwDio_DIG_BUZZER_DOUT_U8             
+0     0000aed3  IoHwDio_DIG_CHAR_S2_SW_DIN_U8          
+0     0000aec5  IoHwDio_DIG_CHAR_WAK_DIN_U8            
+0     0000aecf  IoHwDio_DIG_CRS_SS_DIN_U8              
+0     0000aedf  IoHwDio_DIG_DIS_RLY_DOUT_U8            
+0     0000aed0  IoHwDio_DIG_DPRF_DIN_U8                
+0     0000aec8  IoHwDio_DIG_DRV_SS_DIN_U8              
+0     0000aed9  IoHwDio_DIG_EN_MCU_DCDC_DOUT_U8        
+0     0000aeee  IoHwDio_DIG_FAN_RLY_DOUT_U8            
+0     0000aed4  IoHwDio_DIG_FLT_DOUT_U8                
+0     0000aeef  IoHwDio_DIG_FL_INDL_DOUT_U8            
+0     0000aef0  IoHwDio_DIG_FR_INDL_DOUT_U8            
+0     0000aeca  IoHwDio_DIG_HAZS_DIN_U8                
+0     0000aed5  IoHwDio_DIG_HBR1_DOUT_U8               
+0     0000aed6  IoHwDio_DIG_HBR2_DOUT_U8               
+0     0000aecc  IoHwDio_DIG_HHREQ_DIN_U8               
+0     0000aec4  IoHwDio_DIG_HIBS_DIN_U8                
+0     0000aed7  IoHwDio_DIG_HI_BEAM_DOUT_U8            
+0     0000aec2  IoHwDio_DIG_IND_L_DIN_U8               
+0     0000aec3  IoHwDio_DIG_IND_R_DIN_U8               
+0     0000aee8  IoHwDio_DIG_INS_HI_BEAM_DOUT_U8        
+0     0000aee9  IoHwDio_DIG_INS_L_IND_DOUT_U8          
+0     0000aeea  IoHwDio_DIG_INS_R_IND_DOUT_U8          
+0     0000aed1  IoHwDio_DIG_KILLS_DIN_U8               
+0     0000aee2  IoHwDio_DIG_LHMS1_DOUT_U8              
+0     0000aee3  IoHwDio_DIG_LHMS2_DOUT_U8              
+0     0000aef3  IoHwDio_DIG_LIC_P_DOUT_U8              
+0     0000aed8  IoHwDio_DIG_LO_BEAM_DOUT_U8            
+0     0000aeeb  IoHwDio_DIG_MAIN_RLY_DOUT_U8           
+0     0000aece  IoHwDio_DIG_PAN_SW_DIN_U8              
+0     0000aec7  IoHwDio_DIG_PARS_DIN_U8                
+0     0000aedc  IoHwDio_DIG_PAR_L_DOUT_U8              
+0     0000aed2  IoHwDio_DIG_PASS_DIN_U8                
+0     0000aede  IoHwDio_DIG_PRE_RLY_DOUT_U8            
+0     0000aecd  IoHwDio_DIG_PWM_CCS_CP_DIN_U8          
+0     0000aec0  IoHwDio_DIG_RES1_DIN_U8                
+0     0000aec9  IoHwDio_DIG_REVS_DIN_U8                
+0     0000aef1  IoHwDio_DIG_RL_INDL_DOUT_U8            
+0     0000aef2  IoHwDio_DIG_RR_INDL_DOUT_U8            
+0     0000aeed  IoHwDio_DIG_SEAT_LOCK_DOUT_U8          
+0     0000aef4  IoHwDio_DIG_TAIL_L_DOUT_U8             
+0     0000aecb  IoHwDio_DIG_TRS_DIN_U8                 
+0     0000aeda  IoHwDio_HS2_SEL0_DOUT_U8               
+0     0000aedb  IoHwDio_HS2_SEL1_DOUT_U8               
+0     0000aee1  IoHwDio_HS3_SEH_DOUT_U8                
+0     0000aee0  IoHwDio_HS3_SEL_DOUT_U8                
+0     00081a6f  IoHwDio_Proc                           
+0     00085738  IoHwDio_Read                           
+0     0000aee5  IoHwDio_SPI_CLK_DOUT_U8                
+0     0000aee4  IoHwDio_SPI_HS4_CS_DOUT_U8             
+0     0000aee7  IoHwDio_SPI_MISO_DOUT_U8               
+0     0000aee6  IoHwDio_SPI_MOSI_DOUT_U8               
+0     00085405  IoHwDio_Write                          
+0     000837eb  MCAN_addStdMsgIDFilter                 
+0     00084d65  MCAN_clearInterrupt                    
+0     0008524e  MCAN_clearIntrStatus                   
+0     00084a5a  MCAN_clearNewDataStatus                
+0     00084215  MCAN_enableIntr                        
+0     00084661  MCAN_enableIntrLine                    
+0     00085418  MCAN_getIntrStatus                     
+0     00085369  MCAN_getMsgObjSize                     
+0     00084ba7  MCAN_getNewDataStatus                  
+0     0008506a  MCAN_getOpMode                         
+0     000822e7  MCAN_init                              
+0     00084a79  MCAN_isMemInitDone                     
+0     0008149b  MCAN_msgRAMConfig                      
+0     00082b43  MCAN_readMsgRam                        
+0     00084248  MCAN_selectIntrLine                    
+0     000827ec  MCAN_setBitTime                        
+0     00084de6  MCAN_setOpMode                         
+0     00084534  MCAN_txBufAddReq                       
+0     0008369f  MCAN_writeMsgRam                       
+0     0000aca4  McuMessage_s                           
+0     0000af62  MsFlag                                 
+0     0000ac76  OLOFF_Reg                              
+0     0000ac75  OLON_Reg                               
+0     000857e0  OS_Start                               
+0     0000ad2e  Osms1                                  
+0     00083c9d  PGA_setOffsetTrimNMOS                  
+0     00083ac6  PGA_setOffsetTrimPMOS                  
+0     00082faa  Port_Init                              
+0     00082bdb  Pwm_Init2                              
+0     000800d6  RamfuncsLoadEnd                        
+abs   000000ce  RamfuncsLoadSize                       
+0     00080008  RamfuncsLoadStart                      
+0     000080ce  RamfuncsRunEnd                         
+abs   000000ce  RamfuncsRunSize                        
+0     00008000  RamfuncsRunStart                       
+0     00083a81  SCI_clearInterruptStatus               
+0     00083b0a  SCI_enableInterrupt                    
+0     00083e1a  SCI_setConfig                          
+0     00083b92  SPI_Init                               
+0     0008358f  SPI_setConfig                          
+0     00084704  Spi_Read_HighSideDriver                
+0     00084d7f  Spi_Write_HighSideDriver               
+0     0000ac73  Standard_Diag_Reg                      
+0     000080ca  SysCtl_delay                           
+0     0008346d  SysCtl_getClock                        
+0     00084d99  SysCtl_getLowSpeedClock                
+0     000820f3  SysCtl_isPLLValid                      
+0     000839ae  SysCtl_selectOscSource                 
+0     00083a3b  SysCtl_selectXTAL                      
+0     00084860  SysCtl_selectXTALSingleEnded           
+0     00081ba2  SysCtl_setClock                        
+0     0008391d  Uart_Init                              
+0     00083532  Uart_RxISR                             
+0     0000acae  Vcu_msg1_s                             
+0     0000ac94  Vcu_msg2_s                             
+0     000847ee  Write_32                               
+0     000845e3  Write_32bp                             
+0     00085876  __TI_CINIT_Base                        
+0     00085886  __TI_CINIT_Limit                       
+0     00085886  __TI_CINIT_Warm                        
+0     00085864  __TI_Handler_Table_Base                
+0     0008586a  __TI_Handler_Table_Limit               
+0     00000600  __TI_STACK_END                         
+abs   00000200  __TI_STACK_SIZE                        
+0     000845b8  __TI_auto_init_nobinit_nopinit         
+0     0000af52  __TI_cleanup_ptr                       
+0     000843fc  __TI_decompress_lzss                   
+0     0008575e  __TI_decompress_none                   
+0     0000af54  __TI_dtors_ptr                         
+0     0000af50  __TI_enable_exit_profile_output        
+abs   ffffffff  __TI_pprof_out_hndl                    
+abs   ffffffff  __TI_prof_data_size                    
+abs   ffffffff  __TI_prof_data_start                   
+0     000857da  __TI_zero_init                         
+0     00082aa7  __c28xabi_addd                         
+0     00084f6b  __c28xabi_andll                        
+0     0008460d  __c28xabi_cmpd                         
+0     00084b6c  __c28xabi_cmpll                        
+0     00084b7e  __c28xabi_cmpull                       
+0     00082d87  __c28xabi_divd                         
+0     00082e9b  __c28xabi_divf                         
+0     00084a98  __c28xabi_dtoll                        
+0     00084caa  __c28xabi_ftod                         
+0     00084c1b  __c28xabi_itod                         
+0     00084f73  __c28xabi_orll                         
+0     00085652  __c28xabi_subd                         
+0     0008554a  __c28xabi_ulltof                       
+0     00084f7b  __c28xabi_xorll                        
+n/a   UNDEFED   __c_args__                             
+0     000857ae  __error__                              
+0     00000400  __stack                                
+0     000856d4  _args_main                             
+0     00085122  _c_int00                               
+0     0000af72  _lock                                  
+0     00085754  _nop                                   
+0     00085750  _register_lock                         
+0     0008574c  _register_unlock                       
+0     000857fb  _system_post_cinit                     
+0     000857f7  _system_pre_init                       
+0     0000af74  _unlock                                
+0     000846b3  abort                                  
+0     0000ad39  adcValue                               
+0     0000ad3a  adcValue1                              
+0     0000af67  bPreemptive                            
+0     0000af66  bYield                                 
+0     00082e12  can_Frame                              
+0     00081924  can_Init                               
+0     000831be  can_Transmit                           
+0     0000ac77  channelType                            
+0     00080000  code_start                             
+0     000840d8  configCPUTimer                         
+0     0000af6e  count                                  
+0     0000af64  counter                                
+0     0000af4c  counterrrr                             
+0     0008410e  cpuTimer0ISR                           
+0     0000ac7b  cpuTimer0IntCount                      
+0     0000ac7c  data                                   
+0     000817d7  decode_MCU_Message1                    
+0     0000af4a  dutyCycle                              
+0     00080b70  encode_VCU_Message1                    
+0     00081133  encode_VCU_Message2                    
+0     00083bd5  epwm2ISR                               
+0     000846b5  exit                                   
+0     0000ac79  flag                                   
+0     0000ac7a  flag2                                  
+0     00085539  flash_Init                             
+0     00083031  getSTF                                 
+0     00000128  idleTaskStack                          
+0     0000ad40  idleTaskTCBBuffer                      
+0     00084db3  initCPUTimers                          
+0     00084be1  initCpuTimer1FreeRun                   
+0     0000ac81  interrupt_canB                         
+0     0000ac7e  j                                      
+0     0000af4e  k                                      
+0     00083b4e  main                                   
+0     0008548a  memcmp                                 
+0     00084c38  memcpy                                 
+0     000857b5  memset                                 
+0     0000ad30  ms2                                    
+0     0000ac78  on_off                                 
+0     00083035  portRESTORE_FIRST_CONTEXT              
+0     00083040  portTICK_ISR                           
+0     00082c6c  pvPortMalloc                           
+0     0000af2e  pxCurrentTCB                           
+0     000828a5  pxPortInitialiseStack                  
+0     0000af5c  rxData                                 
+0     0000af6f  rxIndex                                
+0     00000228  timerTaskStack                         
+0     0000ad80  timerTaskTCBBuffer                     
+0     0000c000  ucHeap                                 
+0     0000af68  ulCriticalNesting                      
+0     0008483a  uxListRemove                           
+0     0008559b  vApplicationGetIdleTaskMemory          
+0     000855ab  vApplicationGetTimerTaskMemory         
+0     000857ef  vApplicationStackOverflowHook          
+0     00084f83  vListInitialise                        
+0     00085755  vListInitialiseItem                    
+0     000841e1  vListInsert                            
+0     0008576e  vPortEnterCritical                     
+0     00085742  vPortExitCritical                      
+0     00084637  vPortFree                              
+0     000856bb  vPortSetupSWInterrupt                  
+0     0008430f  vPortSetupTimerInterrupt               
+0     00083ed3  vQueueAddToRegistry                    
+0     0008439e  vQueueWaitForMessageRestricted         
+0     000856e0  vTaskInternalSetTimeOutState           
+0     000857ea  vTaskMissedYield                       
+0     000855bb  vTaskPlaceOnEventList                  
+0     0008433f  vTaskPlaceOnEventListRestricted        
+0     00084c55  vTaskStartScheduler                    
+0     000857f3  vTaskSuspendAll                        
+0     000834d2  vTaskSwitchContext                     
+0     000855cb  xPortStartScheduler                    
+0     00084885  xQueueGenericCreateStatic              
+0     0008313b  xQueueGenericReset                     
+0     00082a00  xQueueReceive                          
+0     0000ae6c  xQueueRegistry                         
+0     00084178  xTaskCheckForTimeOut                   
+0     00084cc6  xTaskCreate                            
+0     00084ab7  xTaskCreateStatic                      
+0     00083d5e  xTaskDelayUntil                        
+0     000856ec  xTaskGetTickCount                      
+0     00081ff2  xTaskIncrementTick                     
+0     0008259a  xTaskRemoveFromEventList               
+0     000821f1  xTaskResumeAll                         
+0     000843cd  xTimerCreateTimerTask                  
 
 
 GLOBAL SYMBOLS: SORTED BY Symbol Address 
 
-page  address   name                             
-----  -------   ----                             
-0     00000400  __stack                          
-0     00000600  __TI_STACK_END                   
-0     00008000  NvM_WriteBlock                   
-0     00008000  RamfuncsRunStart                 
-0     0000803a  Flash_initModule                 
-0     00008070  eraseSector0                     
-0     000080d6  ClearFSMStatus                   
-0     00008147  SysCtl_delay                     
-0     0000814b  RamfuncsRunEnd                   
-0     0000a800  rxMsg                            
-0     0000a8a8  txMsg                            
-0     0000a94c  flashBuffer                      
-0     0000a95c  Dem_EventMemory                  
-0     0000a976  AdcAResult_U16                   
-0     0000a97e  AdcBResult_U16                   
-0     0000a980  newData                          
-0     0000a984  Vcu_msg2_s                       
-0     0000a988  McuMessage_s                     
-0     0000a98f  Vcu_msg1_s                       
-0     0000a996  BmsMessage_s                     
-0     0000a9a0  RxFS                             
-0     0000a9c0  rxMsg1                           
-0     0000aa14  status                           
-0     0000aa15  NvM_WriteRequest                 
-0     0000aa16  i                                
-0     0000aa18  gFlashStatus                     
-0     0000aa1a  data                             
-0     0000aa1c  j                                
-0     0000aa1e  adcValue                         
-0     0000aa1f  adcValue1                        
-0     0000aa20  flag3                            
-0     0000aa21  flag4                            
-0     0000aa22  cpuTimer0IntCount                
-0     0000aa23  AdcCResult_U16                   
-0     0000aa24  ChaIndexSensorsConfig            
-0     0000aa3a  ms1                              
-0     0000aa3c  dutyCycle1                       
-0     0000aa3e  flagx                            
-0     0000aa40  IoHwDio_DIG_RES1_DIN_U8          
-0     0000aa41  IoHwDio_DIG_BRP1_DIN_U8          
-0     0000aa42  IoHwDio_DIG_IND_L_DIN_U8         
-0     0000aa43  IoHwDio_DIG_IND_R_DIN_U8         
-0     0000aa44  IoHwDio_DIG_HIBS_DIN_U8          
-0     0000aa45  IoHwDio_DIG_CHAR_WAK_DIN_U8      
-0     0000aa46  IoHwDio_DIG_BRP2_DIN_U8          
-0     0000aa47  IoHwDio_DIG_PARS_DIN_U8          
-0     0000aa48  IoHwDio_DIG_DRV_SS_DIN_U8        
-0     0000aa49  IoHwDio_DIG_REVS_DIN_U8          
-0     0000aa4a  IoHwDio_DIG_HAZS_DIN_U8          
-0     0000aa4b  IoHwDio_DIG_TRS_DIN_U8           
-0     0000aa4c  IoHwDio_DIG_HHREQ_DIN_U8         
-0     0000aa4d  IoHwDio_DIG_PWM_CCS_CP_DIN_U8    
-0     0000aa4e  IoHwDio_DIG_PAN_SW_DIN_U8        
-0     0000aa4f  IoHwDio_DIG_CRS_SS_DIN_U8        
-0     0000aa50  IoHwDio_DIG_DPRF_DIN_U8          
-0     0000aa51  IoHwDio_DIG_KILLS_DIN_U8         
-0     0000aa52  IoHwDio_HS1_IN1_DOUT_U8          
-0     0000aa53  IoHwDio_HS1_IN2_DOUT_U8          
-0     0000aa54  IoHwDio_HS2_EN1_2_DOUT_U8        
-0     0000aa55  IoHwDio_HS2_EN3_DOUT_U8          
-0     0000aa56  IoHwDio_HS2_EN4_DOUT_U8          
-0     0000aa57  IoHwDio_HS2_SEL0_DOUT_U8         
-0     0000aa58  IoHwDio_HS2_SEL1_DOUT_U8         
-0     0000aa59  IoHwDio_HS3_IN1_DOUT_U8          
-0     0000aa5a  IoHwDio_HS3_IN2_DOUT_U8          
-0     0000aa5b  IoHwDio_HS3_IN3_DOUT_U8          
-0     0000aa5c  IoHwDio_HS3_IN4_DOUT_U8          
-0     0000aa5d  IoHwDio_HS3_SEL_DOUT_U8          
-0     0000aa5e  IoHwDio_HS3_SEH_DOUT_U8          
-0     0000aa5f  IoHwDio_HS4_IN0_DOUT_U8          
-0     0000aa60  IoHwDio_HS4_IN1_DOUT_U8          
-0     0000aa61  IoHwDio_SPI_HS4_CS_DOUT_U8       
-0     0000aa62  IoHwDio_SPI_CLK_DOUT_U8          
-0     0000aa63  IoHwDio_SPI_MOSI_DOUT_U8         
-0     0000aa64  IoHwDio_SPI_MISO_DOUT_U8         
-0     0000aa65  IoHwDio_LS1_EN1_DOUT_U8          
-0     0000aa66  IoHwDio_LS1_EN2_DOUT_U8          
-0     0000aa67  IoHwDio_LS1_EN3_DOUT_U8          
-0     0000aa68  IoHwDio_LS1_EN4_DOUT_U8          
-0     0000aa69  IoHwDio_LS1_EN5_DOUT_U8          
-0     0000aa6a  IoHwDio_LS1_EN6_DOUT_U8          
-0     0000aa6b  IoHwDio_LS1_EN7_DOUT_U8          
-0     0000aa6c  IoHwDio_ChaMappingConfig         
-0     0000aac8  flag                             
-0     0000aaca  error                            
-0     0000aacc  loopCnt                          
-0     0000aace  flagtx                           
-0     0000aad0  intrStatus                       
-0     0000aad2  Adc_Status                       
-0     0000aad3  AdcACounter_U16                  
-0     0000aad4  AdcCCounter_U16                  
-0     0000aad5  AdcDcounter_U16                  
-0     0000aad6  AdcEcounter_U16                  
-0     0000aad8  Adc_Config_s                     
-0     0000aada  Cmpa                             
-0     0000aadc  dutyCycle                        
-0     0000aade  counterrrr                       
-0     0000aae0  k                                
-0     0000aae2  __TI_enable_exit_profile_output  
-0     0000aae4  __TI_cleanup_ptr                 
-0     0000aae6  __TI_dtors_ptr                   
-0     0000aae8  rxa                              
-0     0000aae9  rxb                              
-0     0000aaea  txa                              
-0     0000aaeb  txb                              
-0     0000aaec  tx_isr                           
-0     0000aaed  rxData                           
-0     0000aaf2  MsFlag                           
-0     0000aaf4  counter                          
-0     0000aaf6  count                            
-0     0000aaf7  rxIndex                          
-0     0000aaf8  _lock                            
-0     0000aafa  _unlock                          
-0     00080000  code_start                       
-0     00080824  Dem_EventConfig                  
-0     00080830  RamfuncsLoadStart                
-0     0008097b  RamfuncsLoadEnd                  
-0     00080980  encode_VCU_Message1              
-0     00080c7e  encode_VCU_Message2              
-0     00080e8f  MCAN_msgRAMConfig                
-0     00081051  Fapi_issueProgrammingCommand     
-0     000811da  Fapi_initializeAPI               
-0     00081354  SysCtl_setClock                  
-0     00081599  Adc_Init                         
-0     000816ac  IoHwDio_Proc                     
-0     000818ba  SysCtl_isPLLValid                
-0     000819b8  MCAN_init                        
-0     00081aa8  GPIO_setAnalogMode               
-0     00081b93  Device_enableAllPeripherals      
-0     00081c6b  Device_init                      
-0     00081d32  MCAN_setBitTime                  
-0     00081deb  can_Init                         
-0     00081e93  __c28xabi_addd                   
-0     00081f2f  Pwm_Init                         
-0     00081fc9  MCAN_readMsgRam                  
-0     00082061  Pwm_Init2                        
-0     000820f2  __c28xabi_divd                   
-0     0008217d  can_Frame                        
-0     00082206  __c28xabi_divf                   
-0     0008228e  Can_RxISR                        
-0     000823f9  SysCtl_getClock                  
-0     0008245e  IoHwAna_Proc                     
-0     000824c1  Uart_Init                        
-0     0008251e  Uart_RxISR                       
-0     0008257b  SPI_setConfig                    
-0     000825d7  MCAN_writeMsgRam                 
-0     0008262e  Port_Init                        
-0     000826da  AdcA_ISR                         
-0     0008272d  GPIO_setPadConfig                
-0     0008277f  MCAN_addStdMsgIDFilter           
-0     000827ce  AdcB_ISR                         
-0     00082867  Spi_Config                       
-0     000828b0  can_Transmit                     
-0     000828f9  SysCtl_selectOscSource           
-0     00082940  spiATxISR                        
-0     000829cd  SysCtl_selectXTAL                
-0     00082a13  SCI_clearInterruptStatus         
-0     00082a58  PGA_setOffsetTrimPMOS            
-0     00082a9c  SCI_enableInterrupt              
-0     00082ae0  epwm2ISR                         
-0     00082b23  AdcC_ISR                         
-0     00082b65  PGA_setOffsetTrimNMOS            
-0     00082c26  ADC_setVREF                      
-0     00082ca2  SCI_setConfig                    
-0     00082ce0  spiARxISR                        
-0     00082d1e  Interrupt_initModule             
-0     00082dd0  Fapi_issueAsyncCommandWithAddress
-0     00082e0a  Check_ADC_Fault                  
-0     00082e78  GPIO_setPinConfig                
-0     00082eaf  GPIO_setQualificationMode        
-0     00082ee6  Interrupt_enable                 
-0     00082f1d  Dem_ReportErrorStatus            
-0     00082f53  SPI_clearInterruptStatus         
-0     00082f89  configCPUTimer                   
-0     00082fbf  cpuTimer0ISR                     
-0     00082ff4  MCAN_enableIntr                  
-0     00083027  MCAN_selectIntrLine              
-0     0008305a  Dem_Init                         
-0     0008308c  GPIO_setDirectionMode            
-0     000830ec  SPI_enableInterrupt              
-0     0008311b  __TI_decompress_lzss             
-0     00083149  spi_Init                         
-0     00083252  MCAN_txBufAddReq                 
-0     0008327e  __TI_auto_init_nobinit_nopinit   
-0     000832a9  Write_32bp                       
-0     000832d3  __c28xabi_cmpd                   
-0     000832fd  MCAN_enableIntrLine              
-0     0008334f  C$$EXIT                          
-0     0008334f  abort                            
-0     00083351  exit                             
-0     00083378  Adc_StartConversion              
-0     00083464  setdutycycle                     
-0     000834d7  Write_32                         
-0     000834fd  SysCtl_selectXTALSingleEnded     
-0     0008356a  Fapi_issueAsyncCommand           
-0     00083617  CpuTimer_init                    
-0     00083638  Fapi_setupBankSectorEnable       
-0     000836b7  MCAN_clearNewDataStatus          
-0     000836d6  MCAN_isMemInitDone               
-0     000836f5  __c28xabi_dtol                   
-0     0008376e  Interrupt_initVectorTable        
-0     000837aa  SchM_Start                       
-0     0008381f  MCAN_getNewDataStatus            
-0     00083859  initCpuTimer1FreeRun             
-0     00083876  memcpy                           
-0     000838cb  Fapi_CheckLinkPointers           
-0     000838e7  spi_InitB                        
-0     00083936  Device_initGPIO                  
-0     00083950  MCAN_clearInterrupt              
-0     0008396a  SysCtl_getLowSpeedClock          
-0     00083984  initCPUTimers                    
-0     0008399e  MCAN_setOpMode                   
-0     00083bab  MCAN_getOpMode                   
-0     00083c63  _c_int00                         
-0     00083c7a  __c28xabi_utod                   
-0     00083cd3  Interrupt_defaultHandler         
-0     00083d52  Dio_WriteChannel                 
-0     00083d7c  MCAN_clearIntrStatus             
-0     00083e84  MCAN_getMsgObjSize               
-0     00083ee7  CPUTimer_setEmulationMode        
-0     00083f20  MCAN_getIntrStatus               
-0     00083fc4  Fapi_issueFsmCommand             
-0     00083fe6  flash_Init                       
-0     00083ff7  Fapi_regReadback                 
-0     00084037  main                             
-0     000840b0  IoHwAna_Init                     
-0     000840ce  __c28xabi_subd                   
-0     000840dc  Fapi_checkFsmForReady            
-0     0008412a  IoHwDio_Write                    
-0     00084137  PWM_GlobalInit                   
-0     00084151  __TI_zero_init_nomemset          
-0     0008415e  _args_main                       
-0     00084180  Interrupt_illegalOperationHandler
-0     0008418a  Interrupt_nmiHandler             
-0     00084194  IoHwDio_Read                     
-0     0008419e  EcuM_Init                        
-0     000841a7  _register_unlock                 
-0     000841ab  _register_lock                   
-0     000841af  _nop                             
-0     000841b0  TransmitA                        
-0     000841b8  __TI_decompress_none             
-0     000841cf  CpuTimer1_init                   
-0     000841d6  Dio_ReadChannel                  
-0     000841f2  __error__                        
-0     000841f9  Fapi_setActiveFlashBank          
-0     00084223  Fapi_getFsmStatus                
-0     00084227  ResetTimerFlag                   
-0     0008422b  getTimerFlag                     
-0     0008422f  _system_pre_init                 
-0     00084231  C2000Ware_libraries_init         
-0     00084233  _system_post_cinit               
-0     000842b6  __TI_Handler_Table_Base          
-0     000842bc  __TI_Handler_Table_Limit         
-0     000842c0  __TI_CINIT_Base                  
-0     000842c8  __TI_CINIT_Limit                 
-0     000842c8  __TI_CINIT_Warm                  
-abs   0000014b  RamfuncsLoadSize                 
-abs   0000014b  RamfuncsRunSize                  
-abs   00000200  __TI_STACK_SIZE                  
-abs   ffffffff  __TI_pprof_out_hndl              
-abs   ffffffff  __TI_prof_data_size              
-abs   ffffffff  __TI_prof_data_start             
-n/a   UNDEFED   __c_args__                       
+page  address   name                                   
+----  -------   ----                                   
+0     00000128  idleTaskStack                          
+0     00000228  timerTaskStack                         
+0     00000400  __stack                                
+0     00000600  __TI_STACK_END                         
+0     00008000  Flash_initModule                       
+0     00008000  RamfuncsRunStart                       
+0     000080ca  SysCtl_delay                           
+0     000080ce  RamfuncsRunEnd                         
+0     0000a800  DemEventMemory                         
+0     0000a980  Can_TxMsg_U                            
+0     0000aa76  Can_RxMsgA_U                           
+0     0000ab1e  Can_RxMsgB_U                           
+0     0000ac66  IoHwAna_Value_U16                      
+0     0000ac73  Standard_Diag_Reg                      
+0     0000ac75  OLON_Reg                               
+0     0000ac76  OLOFF_Reg                              
+0     0000ac77  channelType                            
+0     0000ac78  on_off                                 
+0     0000ac79  flag                                   
+0     0000ac7a  flag2                                  
+0     0000ac7b  cpuTimer0IntCount                      
+0     0000ac7c  data                                   
+0     0000ac7e  j                                      
+0     0000ac80  Can_Flag_U16                           
+0     0000ac81  interrupt_canB                         
+0     0000ac82  Can_Error_S32                          
+0     0000ac84  Can_LoopCnt_S32                        
+0     0000ac86  Can_Flagtx_U32                         
+0     0000ac88  Can_IntrStatusA_U32                    
+0     0000ac8a  Can_IntrStatusB_U32                    
+0     0000ac8c  CanA_NewData_U                         
+0     0000ac90  CanB_NewData_U                         
+0     0000ac94  Vcu_msg2_s                             
+0     0000ac9a  BmsMessage_s                           
+0     0000aca4  McuMessage_s                           
+0     0000acae  Vcu_msg1_s                             
+0     0000acc0  Can_RxFS_U                             
+0     0000ad1e  AdcAResult_U16                         
+0     0000ad2e  Osms1                                  
+0     0000ad30  ms2                                    
+0     0000ad36  AdcBResult_U16                         
+0     0000ad39  adcValue                               
+0     0000ad3a  adcValue1                              
+0     0000ad3d  AdcCResult_U16                         
+0     0000ad40  idleTaskTCBBuffer                      
+0     0000ad80  timerTaskTCBBuffer                     
+0     0000ae6c  xQueueRegistry                         
+0     0000ae94  IoHwDio_ChaMappingConfig               
+0     0000aec0  IoHwDio_DIG_RES1_DIN_U8                
+0     0000aec1  IoHwDio_DIG_BRP1_DIN_U8                
+0     0000aec2  IoHwDio_DIG_IND_L_DIN_U8               
+0     0000aec3  IoHwDio_DIG_IND_R_DIN_U8               
+0     0000aec4  IoHwDio_DIG_HIBS_DIN_U8                
+0     0000aec5  IoHwDio_DIG_CHAR_WAK_DIN_U8            
+0     0000aec6  IoHwDio_DIG_BRP2_DIN_U8                
+0     0000aec7  IoHwDio_DIG_PARS_DIN_U8                
+0     0000aec8  IoHwDio_DIG_DRV_SS_DIN_U8              
+0     0000aec9  IoHwDio_DIG_REVS_DIN_U8                
+0     0000aeca  IoHwDio_DIG_HAZS_DIN_U8                
+0     0000aecb  IoHwDio_DIG_TRS_DIN_U8                 
+0     0000aecc  IoHwDio_DIG_HHREQ_DIN_U8               
+0     0000aecd  IoHwDio_DIG_PWM_CCS_CP_DIN_U8          
+0     0000aece  IoHwDio_DIG_PAN_SW_DIN_U8              
+0     0000aecf  IoHwDio_DIG_CRS_SS_DIN_U8              
+0     0000aed0  IoHwDio_DIG_DPRF_DIN_U8                
+0     0000aed1  IoHwDio_DIG_KILLS_DIN_U8               
+0     0000aed2  IoHwDio_DIG_PASS_DIN_U8                
+0     0000aed3  IoHwDio_DIG_CHAR_S2_SW_DIN_U8          
+0     0000aed4  IoHwDio_DIG_FLT_DOUT_U8                
+0     0000aed5  IoHwDio_DIG_HBR1_DOUT_U8               
+0     0000aed6  IoHwDio_DIG_HBR2_DOUT_U8               
+0     0000aed7  IoHwDio_DIG_HI_BEAM_DOUT_U8            
+0     0000aed8  IoHwDio_DIG_LO_BEAM_DOUT_U8            
+0     0000aed9  IoHwDio_DIG_EN_MCU_DCDC_DOUT_U8        
+0     0000aeda  IoHwDio_HS2_SEL0_DOUT_U8               
+0     0000aedb  IoHwDio_HS2_SEL1_DOUT_U8               
+0     0000aedc  IoHwDio_DIG_PAR_L_DOUT_U8              
+0     0000aedd  IoHwDio_DIG_BR_L_DOUT_U8               
+0     0000aede  IoHwDio_DIG_PRE_RLY_DOUT_U8            
+0     0000aedf  IoHwDio_DIG_DIS_RLY_DOUT_U8            
+0     0000aee0  IoHwDio_HS3_SEL_DOUT_U8                
+0     0000aee1  IoHwDio_HS3_SEH_DOUT_U8                
+0     0000aee2  IoHwDio_DIG_LHMS1_DOUT_U8              
+0     0000aee3  IoHwDio_DIG_LHMS2_DOUT_U8              
+0     0000aee4  IoHwDio_SPI_HS4_CS_DOUT_U8             
+0     0000aee5  IoHwDio_SPI_CLK_DOUT_U8                
+0     0000aee6  IoHwDio_SPI_MOSI_DOUT_U8               
+0     0000aee7  IoHwDio_SPI_MISO_DOUT_U8               
+0     0000aee8  IoHwDio_DIG_INS_HI_BEAM_DOUT_U8        
+0     0000aee9  IoHwDio_DIG_INS_L_IND_DOUT_U8          
+0     0000aeea  IoHwDio_DIG_INS_R_IND_DOUT_U8          
+0     0000aeeb  IoHwDio_DIG_MAIN_RLY_DOUT_U8           
+0     0000aeec  IoHwDio_DIG_BUZZER_DOUT_U8             
+0     0000aeed  IoHwDio_DIG_SEAT_LOCK_DOUT_U8          
+0     0000aeee  IoHwDio_DIG_FAN_RLY_DOUT_U8            
+0     0000aeef  IoHwDio_DIG_FL_INDL_DOUT_U8            
+0     0000aef0  IoHwDio_DIG_FR_INDL_DOUT_U8            
+0     0000aef1  IoHwDio_DIG_RL_INDL_DOUT_U8            
+0     0000aef2  IoHwDio_DIG_RR_INDL_DOUT_U8            
+0     0000aef3  IoHwDio_DIG_LIC_P_DOUT_U8              
+0     0000aef4  IoHwDio_DIG_TAIL_L_DOUT_U8             
+0     0000aef5  IoHwDio_DIG_BMS1_WAK_DOUT_U8           
+0     0000aef6  IoHwDio_DIG_BMS2_WAK_DOUT_U8           
+0     0000af2e  pxCurrentTCB                           
+0     0000af40  Adc_Status                             
+0     0000af41  AdcACounter_U16                        
+0     0000af42  AdcCCounter_U16                        
+0     0000af43  AdcDcounter_U16                        
+0     0000af44  AdcEcounter_U16                        
+0     0000af46  Adc_Config_s                           
+0     0000af48  Cmpa                                   
+0     0000af4a  dutyCycle                              
+0     0000af4c  counterrrr                             
+0     0000af4e  k                                      
+0     0000af50  __TI_enable_exit_profile_output        
+0     0000af52  __TI_cleanup_ptr                       
+0     0000af54  __TI_dtors_ptr                         
+0     0000af5c  rxData                                 
+0     0000af62  MsFlag                                 
+0     0000af64  counter                                
+0     0000af66  bYield                                 
+0     0000af67  bPreemptive                            
+0     0000af68  ulCriticalNesting                      
+0     0000af6a  DemEventCount                          
+0     0000af6e  count                                  
+0     0000af6f  rxIndex                                
+0     0000af72  _lock                                  
+0     0000af74  _unlock                                
+0     0000c000  ucHeap                                 
+0     00080000  code_start                             
+0     00080008  RamfuncsLoadStart                      
+0     000800d6  RamfuncsLoadEnd                        
+0     000803d7  FiM_InhibitionLinkCount                
+0     000809b8  Dem_EventConfig                        
+0     00080b20  FiM_InhibitionConfig                   
+0     00080b70  encode_VCU_Message1                    
+0     00081133  encode_VCU_Message2                    
+0     0008149b  MCAN_msgRAMConfig                      
+0     0008165d  Fapi_initializeAPI                     
+0     000817d7  decode_MCU_Message1                    
+0     00081924  can_Init                               
+0     00081a6f  IoHwDio_Proc                           
+0     00081ba2  SysCtl_setClock                        
+0     00081eee  Adc_Init                               
+0     00081ff2  xTaskIncrementTick                     
+0     000820f3  SysCtl_isPLLValid                      
+0     000821f1  xTaskResumeAll                         
+0     000822e7  MCAN_init                              
+0     000823d7  GPIO_setAnalogMode                     
+0     000824c2  Device_enableAllPeripherals            
+0     0008259a  xTaskRemoveFromEventList               
+0     0008266a  Device_init                            
+0     000827ec  MCAN_setBitTime                        
+0     000828a5  pxPortInitialiseStack                  
+0     00082a00  xQueueReceive                          
+0     00082aa7  __c28xabi_addd                         
+0     00082b43  MCAN_readMsgRam                        
+0     00082bdb  Pwm_Init2                              
+0     00082c6c  pvPortMalloc                           
+0     00082d87  __c28xabi_divd                         
+0     00082e12  can_Frame                              
+0     00082e9b  __c28xabi_divf                         
+0     00082f23  CanB_RxISR                             
+0     00082faa  Port_Init                              
+0     00083031  getSTF                                 
+0     00083035  portRESTORE_FIRST_CONTEXT              
+0     00083040  portTICK_ISR                           
+0     000830b8  CanA_RxISR                             
+0     0008313b  xQueueGenericReset                     
+0     000831be  can_Transmit                           
+0     00083397  HighSideDriver_Set_Output_Ctrl_Reg     
+0     0008346d  SysCtl_getClock                        
+0     000834d2  vTaskSwitchContext                     
+0     00083532  Uart_RxISR                             
+0     0008358f  SPI_setConfig                          
+0     000835eb  Dem_Init                               
+0     0008369f  MCAN_writeMsgRam                       
+0     000836f6  AdcA_ISR                               
+0     00083749  GPIO_setPadConfig                      
+0     000837eb  MCAN_addStdMsgIDFilter                 
+0     0008383a  AdcB_ISR                               
+0     000838d3  HighSideDriver_Proc_10ms               
+0     0008391d  Uart_Init                              
+0     000839ae  SysCtl_selectOscSource                 
+0     00083a3b  SysCtl_selectXTAL                      
+0     00083a81  SCI_clearInterruptStatus               
+0     00083ac6  PGA_setOffsetTrimPMOS                  
+0     00083b0a  SCI_enableInterrupt                    
+0     00083b4e  main                                   
+0     00083b92  SPI_Init                               
+0     00083bd5  epwm2ISR                               
+0     00083c5b  AdcC_ISR                               
+0     00083c9d  PGA_setOffsetTrimNMOS                  
+0     00083d5e  xTaskDelayUntil                        
+0     00083d9e  ADC_setVREF                            
+0     00083e1a  SCI_setConfig                          
+0     00083e96  Interrupt_initModule                   
+0     00083ed3  vQueueAddToRegistry                    
+0     00083f4a  FiM_DemTriggerOnEventStatus            
+0     00083fbf  FiM_Init                               
+0     00084033  GPIO_setPinConfig                      
+0     0008406a  GPIO_setQualificationMode              
+0     000840a1  Interrupt_enable                       
+0     000840d8  configCPUTimer                         
+0     0008410e  cpuTimer0ISR                           
+0     00084178  xTaskCheckForTimeOut                   
+0     000841e1  vListInsert                            
+0     00084215  MCAN_enableIntr                        
+0     00084248  MCAN_selectIntrLine                    
+0     000842ad  Dem_GetEventStatus                     
+0     000842de  GPIO_setDirectionMode                  
+0     0008430f  vPortSetupTimerInterrupt               
+0     0008433f  vTaskPlaceOnEventListRestricted        
+0     0008439e  vQueueWaitForMessageRestricted         
+0     000843cd  xTimerCreateTimerTask                  
+0     000843fc  __TI_decompress_lzss                   
+0     00084534  MCAN_txBufAddReq                       
+0     000845b8  __TI_auto_init_nobinit_nopinit         
+0     000845e3  Write_32bp                             
+0     0008460d  __c28xabi_cmpd                         
+0     00084637  vPortFree                              
+0     00084661  MCAN_enableIntrLine                    
+0     000846b3  C$$EXIT                                
+0     000846b3  abort                                  
+0     000846b5  exit                                   
+0     00084704  Spi_Read_HighSideDriver                
+0     000847ee  Write_32                               
+0     0008483a  uxListRemove                           
+0     00084860  SysCtl_selectXTALSingleEnded           
+0     00084885  xQueueGenericCreateStatic              
+0     000848f1  HighSideDriver_ReceiveData             
+0     0008497b  CpuTimer_init                          
+0     00084a3b  HighSideDriver_Init                    
+0     00084a5a  MCAN_clearNewDataStatus                
+0     00084a79  MCAN_isMemInitDone                     
+0     00084a98  __c28xabi_dtoll                        
+0     00084ab7  xTaskCreateStatic                      
+0     00084b30  Interrupt_initVectorTable              
+0     00084b6c  __c28xabi_cmpll                        
+0     00084b7e  __c28xabi_cmpull                       
+0     00084b8a  HighSideDriver_TransmitData            
+0     00084ba7  MCAN_getNewDataStatus                  
+0     00084be1  initCpuTimer1FreeRun                   
+0     00084c1b  __c28xabi_itod                         
+0     00084c38  memcpy                                 
+0     00084c55  vTaskStartScheduler                    
+0     00084caa  __c28xabi_ftod                         
+0     00084cc6  xTaskCreate                            
+0     00084d4b  Device_initGPIO                        
+0     00084d65  MCAN_clearInterrupt                    
+0     00084d7f  Spi_Write_HighSideDriver               
+0     00084d99  SysCtl_getLowSpeedClock                
+0     00084db3  initCPUTimers                          
+0     00084de6  MCAN_setOpMode                         
+0     00084f6b  __c28xabi_andll                        
+0     00084f73  __c28xabi_orll                         
+0     00084f7b  __c28xabi_xorll                        
+0     00084f83  vListInitialise                        
+0     0008506a  MCAN_getOpMode                         
+0     00085122  _c_int00                               
+0     0008517b  Interrupt_defaultHandler               
+0     000851bb  Cpu_Main_Task1ms                       
+0     00085224  Dio_WriteChannel                       
+0     0008524e  MCAN_clearIntrStatus                   
+0     00085369  MCAN_getMsgObjSize                     
+0     000853cc  CPUTimer_setEmulationMode              
+0     00085405  IoHwDio_Write                          
+0     00085418  MCAN_getIntrStatus                     
+0     0008548a  memcmp                                 
+0     0008549d  Cpu_Main_Task10ms                      
+0     00085539  flash_Init                             
+0     0008554a  __c28xabi_ulltof                       
+0     0008555b  Fapi_regReadback                       
+0     0008559b  vApplicationGetIdleTaskMemory          
+0     000855ab  vApplicationGetTimerTaskMemory         
+0     000855bb  vTaskPlaceOnEventList                  
+0     000855cb  xPortStartScheduler                    
+0     00085635  IoHwAna_Init                           
+0     00085652  __c28xabi_subd                         
+0     00085660  Can_TxMessageDecode                    
+0     0008566d  Dem_PreInit                            
+0     000856bb  vPortSetupSWInterrupt                  
+0     000856c8  Cpu_Main_Task100us                     
+0     000856d4  _args_main                             
+0     000856e0  vTaskInternalSetTimeOutState           
+0     000856ec  xTaskGetTickCount                      
+0     000856f8  HighSideDriver_Access_OLON_Reg         
+0     00085703  HighSideDriver_Access_Standard_Diag_Reg
+0     00085724  Interrupt_illegalOperationHandler      
+0     0008572e  Interrupt_nmiHandler                   
+0     00085738  IoHwDio_Read                           
+0     00085742  vPortExitCritical                      
+0     0008574c  _register_unlock                       
+0     00085750  _register_lock                         
+0     00085754  _nop                                   
+0     00085755  vListInitialiseItem                    
+0     0008575e  __TI_decompress_none                   
+0     0008576e  vPortEnterCritical                     
+0     0008577d  Can_McuMessageDecode                   
+0     00085784  CpuTimer1_init                         
+0     0008578b  Dio_ReadChannel                        
+0     00085792  EcuM_Init                              
+0     000857ae  __error__                              
+0     000857b5  memset                                 
+0     000857da  __TI_zero_init                         
+0     000857e0  OS_Start                               
+0     000857ea  vTaskMissedYield                       
+0     000857ef  vApplicationStackOverflowHook          
+0     000857f3  vTaskSuspendAll                        
+0     000857f7  _system_pre_init                       
+0     000857f9  C2000Ware_libraries_init               
+0     000857fb  _system_post_cinit                     
+0     00085864  __TI_Handler_Table_Base                
+0     0008586a  __TI_Handler_Table_Limit               
+0     00085876  __TI_CINIT_Base                        
+0     00085886  __TI_CINIT_Limit                       
+0     00085886  __TI_CINIT_Warm                        
+abs   000000ce  RamfuncsLoadSize                       
+abs   000000ce  RamfuncsRunSize                        
+abs   00000200  __TI_STACK_SIZE                        
+abs   ffffffff  __TI_pprof_out_hndl                    
+abs   ffffffff  __TI_prof_data_size                    
+abs   ffffffff  __TI_prof_data_start                   
+n/a   UNDEFED   __c_args__                             
 
-[263 symbols]
+[324 symbols]

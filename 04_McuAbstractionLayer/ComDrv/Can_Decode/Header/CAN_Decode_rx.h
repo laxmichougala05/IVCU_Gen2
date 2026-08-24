@@ -1,41 +1,72 @@
-#ifndef CAN_DECODE_H
-#define CAN_DECODE_H
+/*-----------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Copyright (c) 2026 iSyriuS Engineering Pvt. Ltd. - All Rights Reserved.
+
+Module Name: Can
+
+File Name  : Can_Decode_rx.h
+
+Description: This is the Can message decoding header file 
+
+Version    : 1.0
+
+Date       : 18 June 2026
+
+-----------------------------------------------------------------------------------------------------------------------------------------------------------*/
+#ifndef CAN_DECODE_RX_H
+#define CAN_DECODE_RX_H
+
+/*----------------------------------------------------------------------- Import Module Include Section ----------------------------------------------------*/
 #include "driverlib.h"
 #include "device.h"
 #include "inc/stw_types.h"
 #include "inc/stw_dataTypes.h"
 #include <string.h>
 #include <stdint.h>
+/*----------------------------------------------------------------------------------------------------------------------------------------------------------*/
 
-#define CAN_ID_BMS_Message1 0x100
-#define CAN_ID_MCU_Message1 0x103
 
-typedef struct
+/*------------------------------------------------------------------------ Global Macros --------------------------------------------------------------------*/
+#define CAN_ID_BMS_Message1 256
+#define CAN_ID_MCU_Message1 259
+#define CAN_ID_VCU_Message1 257
+#define CAN_ID_VCU_Message2 258
+/*----------------------------------------------------------------------------------------------------------------------------------------------------------*/
+
+
+/*-------------------------------------------------------------------------Global typedefs--------------------------------------------------------------------*/
+typedef struct 
 {
-    float   BMS_ActualVoltage;      // 0.1 scaling
-    int16_t BMS_ActualCurrent;      // offset -256
-    float   BMS_StateOfChargeSOC;   // 0.5 scaling
-    int8_t  BMS_ActualTemperature;  // signed
-    int16_t BMS_CurrentMinLimit;
-    int16_t BMS_CurrentMaxLimit;
-    uint8_t BMS_SystemState;
+    float BMS_ActualVoltage; // [V]
+    int16_t BMS_ActualCurrent; // [A]
+    float BMS_StateOfChargeSOC; // [%]
+    int16_t BMS_ActualTemperature; // [°C]
+    int16_t BMS_CurrentMinLimit; // [A]
+    int16_t BMS_CurrentMaxLimit; // [A]
+    uint8_t BMS_SystemState; // [-]
 } BMS_Message1_t;
+/*----------------------------------------------------------------------------------------------------------------------------------------------------------*/
 
 
-typedef struct
+/*-------------------------------------------------------------------------Global typedefs------------------------------------------------------------------------*/
+typedef struct 
 {
-    uint8_t  MCU_ActualSystemState;
-    uint16_t MCU_ActualTorque;       // raw
-    uint8_t  MCU_ActualOperationMode;
-    uint16_t MCU_ActualSpeed;        // raw
-    uint16_t MCU_ActualVoltage;      // raw
-    uint16_t MCU_ActualCurrent;
-    uint8_t  MCU_DeratingState;
+    uint8_t MCU_ActualSystemState; // [         -]
+    float MCU_ActualTorque; // [Nm]
+    uint8_t MCU_ActualOperationMode; // [         -]
+    int16_t MCU_ActualSpeed; // [rpm]
+    float MCU_ActualVoltage; // [V]
+    int16_t MCU_ActualCurrent; // [A]
+    uint8_t MCU_DeratingState; // [         -]
 } MCU_Message1_t;
+/*----------------------------------------------------------------------------------------------------------------------------------------------------------*/
 
 
+/*------------------------------------------------------- Global Interface Functions Declaration ----------------------------------------------------------*/
+
+/* Decode Functions */
 void decode_BMS_Message1(const uint8_t *data, BMS_Message1_t *out);
 void decode_MCU_Message1(const uint8_t *data, MCU_Message1_t *out);
-void sum(const uint8_t *data, MCU_Message1_t *out);
+/*----------------------------------------------------------------------------------------------------------------------------------------------------------*/
 
-#endif
+#endif // CAN_DECODE_H

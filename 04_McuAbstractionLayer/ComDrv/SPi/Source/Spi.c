@@ -1,142 +1,68 @@
-/*-----------------------------------------------------------------------------------------------------------------------------------------------------------
-
-Copyright (c) 2025 iSyriuS Engineering GmbH, Germany - All Rights Reserved.
-
-Module Name : Serial Peripheral Interface (SPI)
-
-File Name   : Spi.c
-
-Description : This is the source file for the Serial Peripheral Interface (SPI) Module.
-
-Version     : 1.0
-
-Date        : 16 February 2026
-
------------------------------------------------------------------------------------------------------------------------------------------------------------*/
-
-/*----------------------------------------------------------------------- Include Section -----------------------------------------------------------------*/
 #include "Spi_Int.h"
-/*---------------------------------------------------------------------------------------------------------------------------------------------------------*/
 
-/*------------------------------------------------------------------ Global Variable Definitions ----------------------------------------------------------*/
-uint16_t rxa=0;
-uint16_t rxb=0;
-uint16_t txa = 0x97;
-uint16_t txb = 0x55;
-uint16_t tx_isr=0;
-/*---------------------------------------------------------------------------------------------------------------------------------------------------------*/
+static uint16_t Spi_receiveData[2] = {0};
 
-/*-------------------------------------------------------------- Static Global Variable Definitions -------------------------------------------------------*/
-
-/*---------------------------------------------------------------------------------------------------------------------------------------------------------*/
-
-/*-------------------------------------------------------------- Static Function Declarations -------------------------------------------------------------*/
-
-/*---------------------------------------------------------------------------------------------------------------------------------------------------------*/
-
-
-void TransmitB(void)
+void SPI_Init(void)
 {
-    SPI_writeDataBlockingNonFIFO(SPIB_BASE,txb);
-}
-void readB(void)
-{
-   rxb = SPI_readDataBlockingNonFIFO(SPIB_BASE);
-  
-   
-}
-void TransmitA(void)
-{
-   
-    SPI_writeDataBlockingFIFO(SPIA_BASE,txa);
-    
+    /* SPIB PICO - MOSI */
+    GPIO_setPinConfig(GPIO_30_SPIB_PICO);
+    // GPIO_setPadConfig(30, GPIO_PIN_TYPE_STD);
+    // GPIO_setQualificationMode(30, GPIO_QUAL_ASYNC);
 
-}  
-void readA(void)
-{
-   rxa = SPI_readDataBlockingFIFO(SPIB_BASE);
-  
-   
-}
+    /* SPIB POCI - MISO */
+    GPIO_setPinConfig(GPIO_6_SPIB_POCI);
+    // GPIO_setPadConfig(17, GPIO_PIN_TYPE_STD);
+    // GPIO_setQualificationMode(17, GPIO_QUAL_ASYNC);
 
-__interrupt void spiARxISR(void)
-{
-    rxa = SPI_readDataBlockingFIFO(SPIA_BASE);
-    SPI_clearInterruptStatus(SPIA_BASE, SPI_INT_RXFF);
-    Interrupt_clearACKGroup(INTERRUPT_ACK_GROUP6);
-    // rxb = SPI_readDataBlockingNonFIFO(SPIB_BASE);
-  
-}
-
-__interrupt void spiATxISR(void)
-{
-    //Keep TX FIFO filled to maintain clock
-    if(SPI_getTxFIFOStatus(SPIA_BASE) < 16) // FIFO not full
-    {
-         SPI_writeDataBlockingFIFO(SPIA_BASE, txa);
-         tx_isr++;
-        
-    }
-
-    // Clear TX interrupt flag and acknowledge PIE group
-    SPI_clearInterruptStatus(SPIA_BASE, SPI_INT_TXFF);
-    Interrupt_clearACKGroup(INTERRUPT_ACK_GROUP6);
-}
-void spi_Init()
-{
-    SPI_setConfig(SPIA_BASE,DEVICE_LSPCLK_FREQ,SPI_PROT_POL0PHA0,SPI_MODE_CONTROLLER,1000000U,16);
-    SPI_enableFIFO(SPIA_BASE);
-    SPI_setFIFOInterruptLevel(SPIA_BASE,
-                              SPI_FIFO_TX1,
-                              SPI_FIFO_RX1);
-     SPI_clearInterruptStatus(SPIA_BASE,
-                             SPI_INT_TXFF | SPI_INT_RXFF);
-    SPI_enableModule(SPIA_BASE);
-    SPI_enableInterrupt(SPIA_BASE,
-                          SPI_INT_TXFF | SPI_INT_RXFF);  
-
-}
-void spi_InitB()
-{
-    SPI_setConfig(SPIB_BASE,DEVICE_LSPCLK_FREQ,SPI_PROT_POL0PHA0,SPI_MODE_PERIPHERAL,1000000U,16);
-    SPI_disableFIFO(SPIB_BASE);
-    SPI_enableModule(SPIB_BASE);
-
-}
-
-
-void Spi_Config(void)
-{
-    GPIO_setPinConfig(GPIO_8_SPIA_PICO); 
-    GPIO_setPinConfig(GPIO_17_SPIA_POCI);
-    GPIO_setPinConfig(GPIO_9_SPIA_CLK);
-    GPIO_setPinConfig(GPIO_57_SPIA_PTE);
-
-    GPIO_setPinConfig(GPIO_60_SPIB_PICO);
-    GPIO_setPinConfig(GPIO_61_SPIB_POCI);
+    /* SPIB CLK */
     GPIO_setPinConfig(GPIO_14_SPIB_CLK);
-    GPIO_setPinConfig(GPIO_27_SPIB_PTE);
-    spi_Init();
-    spi_InitB();
-    Interrupt_register(INT_SPIA_TX, &spiATxISR);
-    Interrupt_register(INT_SPIA_RX, &spiARxISR);
+    // GPIO_setPadConfig(9, GPIO_PIN_TYPE_STD);
+    // GPIO_setQualificationMode(9, GPIO_QUAL_ASYNC);
 
-    Interrupt_enable(INT_SPIA_TX);
-    Interrupt_enable(INT_SPIA_RX);
-    Interrupt_enableGlobal();
-    TransmitA();
-    
+    /* Software controlled CS */
+    GPIO_setPinConfig(GPIO_59_GPIO59);
+    GPIO_setDirectionMode(SPI_CS_GPIO, GPIO_DIR_MODE_OUT);
+    GPIO_writePin(SPI_CS_GPIO, 1U);
+
+    SPI_disableModule(SPIB_BASE);
+
+    SPI_setConfig(SPIB_BASE,
+                  DEVICE_LSPCLK_FREQ,
+                  SPI_PROT_POL0PHA0,
+                  SPI_MODE_CONTROLLER,
+                  2000000,
+                  16U);
+    SPI_enableFIFO(SPIB_BASE);
+    SPI_resetRxFIFO(SPIB_BASE);
+    SPI_resetTxFIFO(SPIB_BASE);
+
+    SPI_enableModule(SPIB_BASE);    
 }
 
-void SPIB_Process(void)
+void Spi_Write_HighSideDriver(uint16_t data)
 {
-    // Check if SPIB received a word
-    if(SPI_getRxFIFOStatus(SPIB_BASE) != SPI_FIFO_RX0)
-    {
-        // Read the word received from SPIA
-        rxb = SPI_readDataNonBlocking(SPIB_BASE);
+    SPI_CS_LOW();
 
-        // Immediately load TX FIFO with response
-        SPI_writeDataNonBlocking(SPIB_BASE, txb);
-    }
+    SPI_writeDataBlockingFIFO(SPIB_BASE, data);
+    Spi_receiveData[0] = SPI_readDataBlockingFIFO(SPIB_BASE);
+    
+    SPI_CS_HIGH();
 }
+
+uint16_t Spi_Read_HighSideDriver(uint16_t txData)
+{
+    uint8_t i = 0;
+    while(i<2)
+    {
+        SPI_CS_LOW();
+
+        SPI_writeDataBlockingFIFO(SPIB_BASE, txData);
+        Spi_receiveData[1] = SPI_readDataBlockingFIFO(SPIB_BASE);
+        
+        SPI_CS_HIGH();
+        i++;
+    }
+    if(i == 2){i = 0;}
+    return Spi_receiveData[1];
+}
+

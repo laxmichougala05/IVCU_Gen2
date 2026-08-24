@@ -7,36 +7,36 @@ char txData[6]="hello";
 
 void Uart_Init(void)
 {
-    GPIO_setPinConfig(GPIO_10_SCIB_TX);
-    GPIO_setPinConfig(GPIO_11_SCIB_RX);
+    GPIO_setPinConfig(GPIO_48_SCIA_TX);
+    GPIO_setPinConfig(GPIO_49_SCIA_RX);
 
-    GPIO_setDirectionMode(10, GPIO_DIR_MODE_OUT);
-    GPIO_setDirectionMode(11, GPIO_DIR_MODE_IN);
+    // GPIO_setDirectionMode(10, GPIO_DIR_MODE_OUT);
+    // GPIO_setDirectionMode(11, GPIO_DIR_MODE_IN);
 
-    GPIO_setPadConfig(10, GPIO_PIN_TYPE_STD);
-    GPIO_setPadConfig(11, GPIO_PIN_TYPE_STD);
+    // GPIO_setPadConfig(10, GPIO_PIN_TYPE_STD);
+    // GPIO_setPadConfig(11, GPIO_PIN_TYPE_STD);
 
-    SCI_performSoftwareReset(SCIB_BASE);
+    SCI_performSoftwareReset(SCIA_BASE);
 
-    SCI_setConfig(SCIB_BASE, DEVICE_LSPCLK_FREQ, 9600, (SCI_CONFIG_WLEN_8 |
+    SCI_setConfig(SCIA_BASE, DEVICE_LSPCLK_FREQ, 9600, (SCI_CONFIG_WLEN_8 |
                                                          SCI_CONFIG_STOP_ONE |
                                                          SCI_CONFIG_PAR_NONE));
 
-    SCI_enableFIFO(SCIB_BASE);
+    SCI_enableFIFO(SCIA_BASE);
 
-    SCI_resetChannels(SCIB_BASE);
-    SCI_resetTxFIFO(SCIB_BASE);
-    SCI_resetRxFIFO(SCIB_BASE);
+    SCI_resetChannels(SCIA_BASE);
+    SCI_resetTxFIFO(SCIA_BASE);
+    SCI_resetRxFIFO(SCIA_BASE);
 
-    SCI_setFIFOInterruptLevel(SCIB_BASE, SCI_FIFO_TX0, SCI_FIFO_RX1);
+    SCI_setFIFOInterruptLevel(SCIA_BASE, SCI_FIFO_TX0, SCI_FIFO_RX1);
 
-    SCI_enableInterrupt(SCIB_BASE, SCI_INT_RXFF);
+    SCI_enableInterrupt(SCIA_BASE, SCI_INT_RXFF);
 
     Interrupt_register(INT_SCIB_RX, &Uart_RxISR);
 
     Interrupt_enable(INT_SCIB_RX);
 
-    SCI_enableModule(SCIB_BASE);
+    SCI_enableModule(SCIA_BASE);
     
 }
 

@@ -1,0 +1,24 @@
+/**
+ * These arguments were used when this file was generated. They will be automatically applied on subsequent loads
+ * via the GUI or CLI. Run CLI with '--help' for additional information on how to override these arguments.
+ * @cliArgs --device "F28P55x" --part "F28P55x_128PDT" --package "128PDT" --context "system" --product "C2000WARE@26.01.00.00"
+ * @v2CliArgs --device "TMS320F28P550SJ" --package "128PDT" --variant "TMS320F28P550SJ9" --context "system" --product "C2000WARE@26.01.00.00"
+ * @versions {"tool":"1.27.1+4634"}
+ */
+
+/**
+ * Import the modules used in this configuration.
+ */
+const FREERTOS  = scripting.addModule("/kernel/freertos_tool/FREERTOS", {}, false);
+const FREERTOS1 = FREERTOS.addInstance();
+
+/**
+ * Write custom configuration values to the imported modules.
+ */
+FREERTOS1.$name                              = "myFREERTOS0";
+FREERTOS1.enableROV                          = true;
+FREERTOS1.MINIMAL_STACK_SIZE                 = 256;
+FREERTOS1.TOTAL_HEAP_SIZE                    = 8192;
+FREERTOS1.USE_TIMERS                         = true;
+FREERTOS1.TIMER_TASK_STACK_DEPTH             = 256;
+FREERTOS1.tickTimer.timerInt.enableInterrupt = true;

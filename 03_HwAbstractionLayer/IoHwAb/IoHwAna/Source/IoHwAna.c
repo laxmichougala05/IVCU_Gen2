@@ -14,11 +14,9 @@ Date        : 8 February 2026
 -----------------------------------------------------------------------------------------------------------------------------------------------------------*/
 
 /*----------------------------------------------------------------------- Include Section -----------------------------------------------------------------*/
-#include "IoHwAna_Int.h"
+#include "IoHwAna_Cfg.h"
 /*---------------------------------------------------------------------------------------------------------------------------------------------------------*/
 
-/* Data buffer to capture measured values */
-static uint16_t IoHwAna_Value_U16[eIoHwAna_NumAnaSensor];
 
 /*---------------------------------------------------------------------------------------------------------------------------------------------------------*/
 void IoHwAna_Init(void)
@@ -44,6 +42,8 @@ Return          : N/A
         IoHwAna_Value_U16[i] = 0U;
     }
 }
+/*-----------------------------------------------------------------------------------------------------------------------------------------------------------*/
+
 
 /*-----------------------------------------------------------------------------------------------------------------------------------------------------------*/
 void IoHwAna_Proc(void)
@@ -67,63 +67,58 @@ Return          : N/A
 {
     uint16_t i;
 
-    switch (Adc_Status)
+   switch (Adc_Status)
     {
         case ADC_IDLE:
-           // Adc_StartGroupConversion();
-           Adc_StartConversion();
+            /* ADC is idle, start a new conversion for all configured channels */
+            Adc_StartConversion();
             break;
 
         case ADC_BUSY:
-            /* ADC is converting – do nothing */
+            /* ADC conversion is in progress, wait until it completes */
             break;
 
         case ADC_COMPLETED:
-            /* Copy latest ADC snapshot */ 
-            // for (i = 0; i < eIoHwAna_NumAnaSensors; i++)
-            // {
-            //    // IoHwAna_Value_U16[i] = g_AdcResult[chaIndexSensorsConfig[i]];
-            //    IoHwAna_Value_U16[i] = AdcResult_U16[ChaIndexSensorsConfig_U16[i]];
-            // }
-            for(i=0;i<eIoHwAna_NumAnaSensor;i++)
-{
+            /* Copy the latest ADC conversion results to the application buffer */
+            for(i = 0; i < eIoHwAna_NumAnaSensor; i++)
+            {
+                /* Read the result from the corresponding ADC module */
+                switch(ChaIndexSensorsConfig[i].module)
+                {
+                    case ADCA:
+                        /* Copy ADCA channel result */
+                        IoHwAna_Value_U16[i] = AdcAResult_U16[ChaIndexSensorsConfig[i].channelIndex];
+                        break;
 
-    switch(ChaIndexSensorsConfig[i].module)
-    {
+                    case ADCB:
+                        /* Copy ADCB channel result */
+                        IoHwAna_Value_U16[i] = AdcBResult_U16[ChaIndexSensorsConfig[i].channelIndex];
+                        break;
 
-        case ADCA:
-        IoHwAna_Value_U16[i] =
-        AdcAResult_U16[ChaIndexSensorsConfig[i].channel];
-        break;
+                    case ADCC:
+                        /* Copy ADCC channel result */
+                        IoHwAna_Value_U16[i] = AdcCResult_U16[ChaIndexSensorsConfig[i].channelIndex];
+                        break;
 
+                    default:
+                        /* Invalid ADC module configuration */
+                        break;
+                }
+            }
 
-        case ADCB:
-        IoHwAna_Value_U16[i] =
-        AdcBResult_U16[ChaIndexSensorsConfig[i].channel];
-        break;
-
-
-        case ADCC:
-        IoHwAna_Value_U16[i] =
-        AdcCResult_U16[ChaIndexSensorsConfig[i].channel];
-        break;
-
-
-        default:
-        break;
-    }
-}
-
-            /* Restart ADC immediately (software streaming) */
+            /* Set ADC status to idle to start the next software-triggered conversion */
             Adc_Status = ADC_IDLE;
             break;
 
         default:
+            /* Invalid ADC driver state */
             break;
     }
 }
+/*-----------------------------------------------------------------------------------------------------------------------------------------------------------*/
 
 
+/*-----------------------------------------------------------------------------------------------------------------------------------------------------------*/
 void IoHwAna_GetValue(eIoHwAnaSensorType sensor, uint16_t *value)
 /*-----------------------------------------------------------------------------------------------------------------------------------------------------------
 Function Name   : IoHwAna_GetValue
@@ -148,6 +143,7 @@ Return          : N/A
         *value = IoHwAna_Value_U16[sensor];
     }
 }
+/*-----------------------------------------------------------------------------------------------------------------------------------------------------------*/
 
 
 

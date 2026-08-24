@@ -1,220 +1,173 @@
+/*-----------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Copyright (c) 2026 iSyriuS Engineering Pvt. Ltd. - All Rights Reserved.
+
+Module Name: Can
+
+File Name  : Can_Decode_rx.c
+
+Description: This is the Can message decoding source file
+
+Version    : 1.0
+
+Date       : 18 June 2026
+
+-----------------------------------------------------------------------------------------------------------------------------------------------------------*/
+
+/*----------------------------------------------------------------------- Include Section ----------------------------------------------------*/
 #include "CAN_Decode_rx.h"
-uint64_t temp;
+#include <stdint.h>
+/*-----------------------------------------------------------------------------------------------------------------------------------------------------------*/
+
+// Auto-generated CAN_Decode.c -- DO NOT EDIT
+// Physical values stored directly (factor and offset applied)
+
+/*-----------------------------------------------------------------------------------------------------------------------------------------------------------*/
 void decode_BMS_Message1(const uint8_t *data, BMS_Message1_t *out)
+/*-----------------------------------------------------------------------------------------------------------------------------------------------------------
+Function Name   : decode_BMS_Message1
+
+Description     : Decodes the received BMS message.
+
+In Parameter    : data, out
+
+Out Parameter   : out
+
+Return          : None
+-----------------------------------------------------------------------------------------------------------------------------------------------------------*/
 {
-    
+    if (!data || !out) return;
 
-    // BMS_ActualVoltage (0|10) factor=0.1 offset=0
-    temp = ((uint64_t)data[0]) | ((uint64_t)data[1] << 8);
-    temp &= 0x3FF;
-    out->BMS_ActualVoltage = temp * 0.1;
+    /* NOTE: decoder will access bytes 0..6 in 'data'. Ensure caller provides at least 7 bytes. */
 
-    // BMS_ActualCurrent (10|9) factor=1 offset=-256
-    temp = ((uint64_t)data[1]) | ((uint64_t)data[2] << 8);
-    temp >>= 2;
-    temp &= 0x1FF;
-    out->BMS_ActualCurrent = (temp == 0) ? 0 : (temp - 256);
+    /* BMS_ActualVoltage: Intel start=0, len=10, factor=0.1, offset=0.0 (bytes 0..1) */
+    uint64_t temp_BMS_ActualVoltage = 0ULL;
+    temp_BMS_ActualVoltage |= ((uint64_t)data[0] << 0);
+    temp_BMS_ActualVoltage |= ((uint64_t)data[1] << 8);
+    uint64_t raw_BMS_ActualVoltage = (temp_BMS_ActualVoltage & 0x3FFULL);
+    out->BMS_ActualVoltage = (float)((float)raw_BMS_ActualVoltage * 0.1f + 0.0f);
 
-    // BMS_StateOfChargeSOC (19|8) factor=0.5
-    temp = ((uint64_t)data[2]) | ((uint64_t)data[3] << 8);
-    temp >>= 3;
-    temp &= 0xFF;
-    out->BMS_StateOfChargeSOC = temp * 0.5;
+    /* BMS_ActualCurrent: Intel start=10, len=9, factor=1.0, offset=-256.0 (bytes 1..2) */
+    uint64_t temp_BMS_ActualCurrent = 0ULL;
+    temp_BMS_ActualCurrent |= ((uint64_t)data[1] << 0);
+    temp_BMS_ActualCurrent |= ((uint64_t)data[2] << 8);
+    temp_BMS_ActualCurrent >>= 2;
+    uint64_t raw_BMS_ActualCurrent = (temp_BMS_ActualCurrent & 0x1FFULL);
+    out->BMS_ActualCurrent = (int16_t)((int64_t)raw_BMS_ActualCurrent * 1L + (-256L));
 
-    // BMS_ActualTemperature (27|8) SIGNED
-    temp = ((uint64_t)data[3]) | ((uint64_t)data[4] << 8);
-    temp >>= 3;
-    temp &= 0xFF;
-    if (temp & 0x80) temp |= ~0xFF;  // sign extend
-    out->BMS_ActualTemperature = (int8_t)temp;
+    /* BMS_StateOfChargeSOC: Intel start=19, len=8, factor=0.5, offset=0.0 (bytes 2..3) */
+    uint64_t temp_BMS_StateOfChargeSOC = 0ULL;
+    temp_BMS_StateOfChargeSOC |= ((uint64_t)data[2] << 0);
+    temp_BMS_StateOfChargeSOC |= ((uint64_t)data[3] << 8);
+    temp_BMS_StateOfChargeSOC >>= 3;
+    uint64_t raw_BMS_StateOfChargeSOC = (temp_BMS_StateOfChargeSOC & 0xFFULL);
+    out->BMS_StateOfChargeSOC = (float)((float)raw_BMS_StateOfChargeSOC * 0.5f + 0.0f);
 
-    // BMS_CurrentMinLimit (35|9) offset=-256
-    temp = ((uint64_t)data[4]) | ((uint64_t)data[5] << 8);
-    temp >>= 3;
-    temp &= 0x1FF;
-    out->BMS_CurrentMinLimit = (temp == 0) ? 0 : (temp - 256);
+    /* BMS_ActualTemperature: Intel start=27, len=8, factor=1.0, offset=0.0 (bytes 3..4) */
+    uint64_t temp_BMS_ActualTemperature = 0ULL;
+    temp_BMS_ActualTemperature |= ((uint64_t)data[3] << 0);
+    temp_BMS_ActualTemperature |= ((uint64_t)data[4] << 8);
+    temp_BMS_ActualTemperature >>= 3;
+    uint64_t raw_BMS_ActualTemperature = (temp_BMS_ActualTemperature & 0xFFULL);
+    int64_t sval_BMS_ActualTemperature = (raw_BMS_ActualTemperature & 0x80ULL) ?
+        (int64_t)raw_BMS_ActualTemperature - 0x100LL : (int64_t)raw_BMS_ActualTemperature;
+    out->BMS_ActualTemperature = (int16_t)sval_BMS_ActualTemperature;
 
-    // BMS_CurrentMaxLimit (44|9) offset=-256
-    temp = ((uint64_t)data[5]) | ((uint64_t)data[6] << 8);
-    temp >>= 4;
-    temp &= 0x1FF;
-    out->BMS_CurrentMaxLimit = (temp == 0) ? 0 : (temp - 256);
+    /* BMS_CurrentMinLimit: Intel start=35, len=9, factor=1.0, offset=-256.0 (bytes 4..5) */
+    uint64_t temp_BMS_CurrentMinLimit = 0ULL;
+    temp_BMS_CurrentMinLimit |= ((uint64_t)data[4] << 0);
+    temp_BMS_CurrentMinLimit |= ((uint64_t)data[5] << 8);
+    temp_BMS_CurrentMinLimit >>= 3;
+    uint64_t raw_BMS_CurrentMinLimit = (temp_BMS_CurrentMinLimit & 0x1FFULL);
+    out->BMS_CurrentMinLimit = (int16_t)((int64_t)raw_BMS_CurrentMinLimit * 1L + (-256L));
 
-    // BMS_SystemState (53|1)
-    out->BMS_SystemState = (data[6] >> 5) & 0x1;
+    /* BMS_CurrentMaxLimit: Intel start=44, len=9, factor=1.0, offset=-256.0 (bytes 5..6) */
+    uint64_t temp_BMS_CurrentMaxLimit = 0ULL;
+    temp_BMS_CurrentMaxLimit |= ((uint64_t)data[5] << 0);
+    temp_BMS_CurrentMaxLimit |= ((uint64_t)data[6] << 8);
+    temp_BMS_CurrentMaxLimit >>= 4;
+    uint64_t raw_BMS_CurrentMaxLimit = (temp_BMS_CurrentMaxLimit & 0x1FFULL);
+    out->BMS_CurrentMaxLimit = (int16_t)((int64_t)raw_BMS_CurrentMaxLimit * 1L + (-256L));
+
+    /* BMS_SystemState: Intel start=53, len=1, factor=1.0, offset=0.0 (bytes 6..6) */
+    uint64_t temp_BMS_SystemState = 0ULL;
+    temp_BMS_SystemState |= ((uint64_t)data[6] << 0);
+    temp_BMS_SystemState >>= 5;
+    uint64_t raw_BMS_SystemState = (temp_BMS_SystemState & 0x1ULL);
+    out->BMS_SystemState = (uint8_t)raw_BMS_SystemState;
+
 }
+/*-----------------------------------------------------------------------------------------------------------------------------------------------------------*/
 
-
-// void decode_MCU_Message1(const uint8_t *data, MCU_Message1_t *out)
-// {
-//     uint64_t temp;
-
-//     // MCU_ActualSystemState (0|3)
-//     out->MCU_ActualSystemState = (data[0] >> 0) & 0x7;
-
-//     // MCU_ActualTorque (3|10) factor=0.1 offset=-512
-// uint16_t rawTorque = 0,i=0;
-
-// for ( i = 0; i < 10; i++)
-// {
-//     int bitIndex = 3 + i;
-//     int byteIndex = bitIndex / 8;
-//     int bitPos = bitIndex % 8;
-
-//     if (data[byteIndex] & (1 << bitPos))
-//         rawTorque |= (1 << i);
-// }
-
-// out->MCU_ActualTorque = (rawTorque * 0.1f) - 512.0f;
-
-
-
-//     // MCU_ActualOperationMode (13|3)
-//     out->MCU_ActualOperationMode = (data[1] >> 5) & 0x7;
-
-//     // MCU_ActualSpeed (16|12) factor=6 offset=-2048
-//     temp = ((uint64_t)data[2]) | ((uint64_t)data[3] << 8);
-//     temp &= 0xFFF;
-//     out->MCU_ActualSpeed = (temp * 6.0f) - 2048.0f;
-
-//     // MCU_ActualVoltage (28|10) factor=0.1
-//     temp = ((int64_t)data[3]) | ((int64_t)data[4] << 8);
-//     temp >>= 4;
-//     temp &= 0x3FF;
-//     out->MCU_ActualVoltage = temp * 0.1f;
-
-//     // MCU_ActualCurrent (38|9) offset=-256
-//     temp = ((uint64_t)data[4]) | ((uint64_t)data[5] << 8);
-//     temp >>= 6;
-//     temp &= 0x1FF;
-//     int16_t signedRaw = (int16_t)temp;
-//     out->MCU_ActualCurrent = signedRaw - 256;
-
-//     // ✅ FIXED: MCU_DeratingState (47|3) spans byte 5 & 6
-//     temp = ((uint64_t)data[5]) | ((uint64_t)data[6] << 8);
-//     temp >>= 7;
-//     temp &= 0x7;
-//     out->MCU_DeratingState = (uint8_t)temp;
-// }
+/*-----------------------------------------------------------------------------------------------------------------------------------------------------------*/
 void decode_MCU_Message1(const uint8_t *data, MCU_Message1_t *out)
+/*-----------------------------------------------------------------------------------------------------------------------------------------------------------
+Function Name   : decode_MCU_Message1
+
+Description     : Decodes the received MCU message.
+
+In Parameter    : data, out
+
+Out Parameter   : out
+
+Return          : None
+-----------------------------------------------------------------------------------------------------------------------------------------------------------*/
 {
-    uint32_t raw,i=0;
+    if (!data || !out) return;
 
-    // -------------------------------
-    // MCU_ActualSystemState (0|3)
-    // -------------------------------
-    raw = 0;
-    for ( i = 0; i < 3; i++)
-    {
-        int bitIndex = 0 + i;
-        int byteIndex = bitIndex / 8;
-        int bitPos = bitIndex % 8;
+    /* NOTE: decoder will access bytes 0..6 in 'data'. Ensure caller provides at least 7 bytes. */
 
-        if (data[byteIndex] & (1 << bitPos))
-            raw |= (1 << i);
-    }
-    out->MCU_ActualSystemState = raw;
+    /* MCU_ActualSystemState: Intel start=0, len=3, factor=1.0, offset=0.0 (bytes 0..0) */
+    uint64_t temp_MCU_ActualSystemState = 0ULL;
+    temp_MCU_ActualSystemState |= ((uint64_t)data[0] << 0);
+    uint64_t raw_MCU_ActualSystemState = (temp_MCU_ActualSystemState & 0x7ULL);
+    out->MCU_ActualSystemState = (uint8_t)raw_MCU_ActualSystemState;
 
-    // -------------------------------
-    // MCU_ActualTorque (3|10)
-    // -------------------------------
-    raw = 0;
-    for ( i = 0; i < 10; i++)
-    {
-        int bitIndex = 3 + i;
-        int byteIndex = bitIndex / 8;
-        int bitPos = bitIndex % 8;
+    /* MCU_ActualTorque: Intel start=3, len=10, factor=0.1, offset=-51.2 (bytes 0..1) */
+    uint64_t temp_MCU_ActualTorque = 0ULL;
+    temp_MCU_ActualTorque |= ((uint64_t)data[0] << 0);
+    temp_MCU_ActualTorque |= ((uint64_t)data[1] << 8);
+    temp_MCU_ActualTorque >>= 3;
+    uint64_t raw_MCU_ActualTorque = (temp_MCU_ActualTorque & 0x3FFULL);
+    out->MCU_ActualTorque = (float)((float)raw_MCU_ActualTorque * 0.1f + -51.2f);
 
-        if (data[byteIndex] & (1 << bitPos))
-            raw |= (1 << i);
-    }
+    /* MCU_ActualOperationMode: Intel start=13, len=3, factor=1.0, offset=0.0 (bytes 1..1) */
+    uint64_t temp_MCU_ActualOperationMode = 0ULL;
+    temp_MCU_ActualOperationMode |= ((uint64_t)data[1] << 0);
+    temp_MCU_ActualOperationMode >>= 5;
+    uint64_t raw_MCU_ActualOperationMode = (temp_MCU_ActualOperationMode & 0x7ULL);
+    out->MCU_ActualOperationMode = (uint8_t)raw_MCU_ActualOperationMode;
 
-    // 🔥 FIXED scaling (important)
-    out->MCU_ActualTorque = ((int32_t)raw - 512) * 0.1f;
+    /* MCU_ActualSpeed: Intel start=16, len=12, factor=6.0, offset=-2048.0 (bytes 2..3) */
+    uint64_t temp_MCU_ActualSpeed = 0ULL;
+    temp_MCU_ActualSpeed |= ((uint64_t)data[2] << 0);
+    temp_MCU_ActualSpeed |= ((uint64_t)data[3] << 8);
+    uint64_t raw_MCU_ActualSpeed = (temp_MCU_ActualSpeed & 0xFFFULL);
+    out->MCU_ActualSpeed = (int16_t)((int64_t)raw_MCU_ActualSpeed * 6L + (-2048L));
 
-    // -------------------------------
-    // MCU_ActualOperationMode (13|3)
-    // -------------------------------
-    raw = 0;
-    for ( i = 0; i < 3; i++)
-    {
-        int bitIndex = 13 + i;
-        int byteIndex = bitIndex / 8;
-        int bitPos = bitIndex % 8;
+    /* MCU_ActualVoltage: Intel start=28, len=10, factor=0.1, offset=0.0 (bytes 3..4) */
+    uint64_t temp_MCU_ActualVoltage = 0ULL;
+    temp_MCU_ActualVoltage |= ((uint64_t)data[3] << 0);
+    temp_MCU_ActualVoltage |= ((uint64_t)data[4] << 8);
+    temp_MCU_ActualVoltage >>= 4;
+    uint64_t raw_MCU_ActualVoltage = (temp_MCU_ActualVoltage & 0x3FFULL);
+    out->MCU_ActualVoltage = (float)((float)raw_MCU_ActualVoltage * 0.1f + 0.0f);
 
-        if (data[byteIndex] & (1 << bitPos))
-            raw |= (1 << i);
-    }
-    out->MCU_ActualOperationMode = raw;
+    /* MCU_ActualCurrent: Intel start=38, len=9, factor=1.0, offset=-256.0 (bytes 4..5) */
+    uint64_t temp_MCU_ActualCurrent = 0ULL;
+    temp_MCU_ActualCurrent |= ((uint64_t)data[4] << 0);
+    temp_MCU_ActualCurrent |= ((uint64_t)data[5] << 8);
+    temp_MCU_ActualCurrent >>= 6;
+    uint64_t raw_MCU_ActualCurrent = (temp_MCU_ActualCurrent & 0x1FFULL);
+    out->MCU_ActualCurrent = (int16_t)((int64_t)raw_MCU_ActualCurrent * 1L + (-256L));
 
-    // -------------------------------
-    // MCU_ActualSpeed (16|12)
-    // -------------------------------
-    raw = 0;
-    for ( i = 0; i < 12; i++)
-    {
-        int bitIndex = 16 + i;
-        int byteIndex = bitIndex / 8;
-        int bitPos = bitIndex % 8;
+    /* MCU_DeratingState: Intel start=47, len=3, factor=1.0, offset=0.0 (bytes 5..6) */
+    uint64_t temp_MCU_DeratingState = 0ULL;
+    temp_MCU_DeratingState |= ((uint64_t)data[5] << 0);
+    temp_MCU_DeratingState |= ((uint64_t)data[6] << 8);
+    temp_MCU_DeratingState >>= 7;
+    uint64_t raw_MCU_DeratingState = (temp_MCU_DeratingState & 0x7ULL);
+    out->MCU_DeratingState = (uint8_t)raw_MCU_DeratingState;
 
-        if (data[byteIndex] & (1 << bitPos))
-            raw |= (1 << i);
-    }
-    out->MCU_ActualSpeed = (raw * 6.0f) - 2048.0f;
-
-    // -------------------------------
-    // MCU_ActualVoltage (28|10)
-    // -------------------------------
-    raw = 0;
-    for ( i = 0; i < 10; i++)
-    {
-        int bitIndex = 28 + i;
-        int byteIndex = bitIndex / 8;
-        int bitPos = bitIndex % 8;
-
-        if (data[byteIndex] & (1 << bitPos))
-            raw |= (1 << i);
-    }
-    out->MCU_ActualVoltage = raw * 0.1f;
-
-    // -------------------------------
-    // MCU_ActualCurrent (38|9)
-    // -------------------------------
-    raw = 0;
-    for ( i = 0; i < 9; i++)
-    {
-        int bitIndex = 38 + i;
-        int byteIndex = bitIndex / 8;
-        int bitPos = bitIndex % 8;
-
-        if (data[byteIndex] & (1 << bitPos))
-            raw |= (1 << i);
-    }
-    out->MCU_ActualCurrent = (int32_t)raw - 256;
-
-    // -------------------------------
-    // MCU_DeratingState (47|3)
-    // -------------------------------
-    raw = 0;
-    for ( i = 0; i < 3; i++)
-    {
-        int bitIndex = 47 + i;
-        int byteIndex = bitIndex / 8;
-        int bitPos = bitIndex % 8;
-
-        if (data[byteIndex] & (1 << bitPos))
-            raw |= (1 << i);
-    }
-    out->MCU_DeratingState = raw;
 }
-uint64_t checksum=0;
-void sum(const uint8_t *data, MCU_Message1_t *out)
-{
-    checksum=0;
-    uint16_t i=0;
-    for(i=0;i<5;i++)
-    {
-        
-        checksum = data[i] + checksum;
-    }    
-}
+/*-----------------------------------------------------------------------------------------------------------------------------------------------------------*/

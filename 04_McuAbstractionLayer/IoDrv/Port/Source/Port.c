@@ -15,7 +15,7 @@ Date        : 23 January 2026
 -----------------------------------------------------------------------------------------------------------------------------------------------------------*/
 
 /*----------------------------------------------------------------------- Include Section -----------------------------------------------------------------*/
-#include "Port_Int.h"
+#include "Port_Cfg.h"
 /*---------------------------------------------------------------------------------------------------------------------------------------------------------*/
 
 /*------------------------------------------------------------------ Global Variable Definitions ----------------------------------------------------------*/
@@ -47,7 +47,26 @@ Return          : void
 {
     uint16_t i;
     const Port_PinConfigStruct_t  *Port_Config_s  = Port_PinConfig_S;
+    GPIO_setAnalogMode(253, GPIO_ANALOG_DISABLED);
+    GPIO_setAnalogMode(236, GPIO_ANALOG_DISABLED);
+    GPIO_setAnalogMode(247, GPIO_ANALOG_DISABLED);
+    GPIO_setAnalogMode(230, GPIO_ANALOG_DISABLED);
+    GPIO_setAnalogMode(227, GPIO_ANALOG_DISABLED);
+
+    GPIO_setAnalogMode(228, GPIO_ANALOG_DISABLED);
+    GPIO_setAnalogMode(226, GPIO_ANALOG_DISABLED);
+    GPIO_setAnalogMode(224, GPIO_ANALOG_DISABLED);
+    GPIO_setAnalogMode(242, GPIO_ANALOG_DISABLED);
+    GPIO_setAnalogMode(33, GPIO_ANALOG_DISABLED);
+        GPIO_setAnalogMode(239, GPIO_ANALOG_DISABLED);
+            GPIO_setAnalogMode(251, GPIO_ANALOG_DISABLED);
+
+
     
+ 
+  
+
+
 
     for(i = 0; i < PORT_NUMBER_OF_PINS; i++)
     {

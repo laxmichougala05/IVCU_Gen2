@@ -1,6 +1,6 @@
 /*-----------------------------------------------------------------------------------------------------------------------------------------------------------
 
-Copyright (c) 2018 Atharva Embedded Ingenious Systems Pvt. Ltd. - All Rights Reserved.
+Copyright (c)  2026 iSyriuS Engineering GmbH, Germany - All Rights Reserved.
 
 Module Name : Look up table
 
@@ -10,7 +10,7 @@ Description : This is the LookUpTable Private header.
 
 Version     : 1.0
 
-Date        : 15 October 2025
+Date        : 15 March 2026
 -----------------------------------------------------------------------------------------------------------------------------------------------------------*/
 
 
